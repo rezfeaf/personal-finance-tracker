@@ -39,6 +39,24 @@ public class Data{
         // TODO: if not, put category into categories with 0.0 as starting total
         // TODO: print success or duplicate message
     }
+    /**
+     * Logs a new transaction into all four parallel HashMaps
+     * @param amount dollar amount spent
+     * @param category category this transaction belongs to
+     * @param date date as String e.g. "2025-03-01"
+     * @param description short description of transaction
+     */
+    public static void addTransaction(double amount, String category, String date, String description) {
+        // TODO: check that category exists in categories HashMap
+        // TODO: put amount into transactionAmounts with nextTransactionID as key
+        // TODO: put category into transactionCategories with nextTransactionID as key
+        // TODO: put date into transactionDates with nextTransactionID as key
+        // TODO: put description into transactionDescriptions with nextTransactionID as key
+        // TODO: update categories HashMap to add amount to category running total
+        // TODO: increment nextTransactionID
+        // TODO: print confirmation message
+    }
+
 
 
 }
