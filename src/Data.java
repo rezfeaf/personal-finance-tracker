@@ -15,4 +15,17 @@ public class Data{
 
     //Adding current savings variable set as 0
     public static double currentSavings = 0.0;
+
+
+
+
+    //Adding transaction parallel hashmaps, all four of them share the same ID
+    //EX: ID 1: $45.00, "Food", "2023-1-10", Grocery Run"
+    public static HashMap<Integer, Double> transactionAmounts = new HashMap<>();
+    public static HashMap<Integer, String> transactionCategories = new HashMap<>();
+    public static HashMap<Integer, String> transactionDates = new HashMap<>();
+    public static HashMap<Integer, String> transactionDescriptions = new HashMap<>();
+
+    //Making a new variable called nextTransactionID to track every transaction ID
+    public static int nextTransactionID = 1;
 }
