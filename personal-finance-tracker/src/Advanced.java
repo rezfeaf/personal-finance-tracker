@@ -76,4 +76,23 @@ public class Advanced {
 
         }
     }
+    public static void cleanSlate(){
+        if (Data.transactionAmounts.size()==0){
+            System.out.println("No transaction found");
+        } else{
+            for (String name: Data.categories.keySet()){
+                System.out.println("Summary of your account\n"+"Category:"+" "+name+" "+"Amount:"+" "+Data.categories.get(name));
+            }
+            Data.transactionAmounts.clear();
+            Data.transactionDates.clear();
+            Data.transactionCategories.clear();
+            Data.transactionDescriptions.clear();
+            for (String name:Data.categories.keySet()){
+                Data.categories.put(name,0.0);
+            }
+            Data.currentSavings=0;
+            Data.nextTransactionID=1;
+            System.out.println("Monthly data archived and reset successfully");
+        }
+    }
 }
