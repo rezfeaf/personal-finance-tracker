@@ -1,4 +1,5 @@
-import java.util.HashMap;
+import java.util.*;
+
 public class Advanced {
     public static void saving_progress() {
         if (Data.savingsGoals.size()!=0) {
@@ -50,6 +51,29 @@ public class Advanced {
                 }
             }
             System.out.printf("Highest spending day:"+" "+ topDay+"|"+" "+ "Total"+" "+max);
+        }
+    }
+    public static void printMonthlyForecast(){
+        if (Data.transactionAmounts.size()==0){
+            System.out.println("There is no transaction yet");
+        } else{
+            double total=0;
+            int uniquedays=0;
+            for (int id:Data.transactionAmounts.keySet()){
+                total=total+Data.transactionAmounts.get(id);
+            }
+
+            Set<Integer>days = new HashSet<>();
+            for (String date:Data.transactionDates.values()){
+                String[] parts = date.split("-");
+                int dayOfMonth = Integer.parseInt(parts[2]);
+                days.add(dayOfMonth);
+            }
+            uniquedays=days.size();
+            double dailyAverage = total / uniquedays;
+            double forecast = dailyAverage * 30;
+            System.out.println("Forecast:"+" "+forecast+" "+"ny the end of the month");
+
         }
     }
 }
