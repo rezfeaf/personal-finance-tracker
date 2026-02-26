@@ -1,3 +1,4 @@
+import java.util.HashMap;
 public class Advanced {
     public static void saving_progress() {
         if (DataEntry.savingGoals.size()!=0) {
@@ -23,5 +24,32 @@ public class Advanced {
             }
         }
     }
-
+    public static void printHighSpendDays(){
+        String topDay="";
+        double max=0;
+        if (DataEntry.transactionDates.size()==0){
+            System.out.println("No transaction are made yet.");
+        } else{
+            HashMap<String,Double> daysTotal= new HashMap<>(); // Temporary for collecting the day and there spending.
+            for (int id:DataEntry.transactionCategories.keySet()){
+                double amount=DataEntry.transactionAmounts.get(id);
+                String dates=DataEntry.transactionDates.get(id);
+                String[] parts = dates.split("-");
+                int dayOfMonth = Integer.parseInt(parts[2]);
+                String day = DataEntry.DAYS_OF_WEEK[(dayOfMonth - 1) % 7];
+                if (daysTotal.containsKey(day)){
+                    daysTotal.put(day,amount+daysTotal.get(day));
+                } else{
+                    daysTotal.put(day,amount);
+                }
+            }
+            for (String day:daysTotal.keySet()){
+                if(daysTotal.get(day)>max){
+                    max=daysTotal.get(day);
+                    topDay=day;
+                }
+            }
+            System.out.printf("Highest spending day:"+" "+ topDay+"|"+" "+ "Total"+" "+max);
+        }
+    }
 }
