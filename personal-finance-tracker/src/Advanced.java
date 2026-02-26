@@ -103,8 +103,9 @@ public class Advanced {
             System.out.println("No transaction found");
         } else{
             // Print summary of all categories
+            System.out.println("Summary of your account");
             for (String name: Data.categories.keySet()){
-                System.out.println("Summary of your account\n"+"Category:"+" "+name+" "+"Amount:"+" "+Data.categories.get(name));
+                System.out.println("Category:"+" "+name+" "+"Amount:"+" "+Data.categories.get(name));
             }
             // Clear all transaction maps
             Data.transactionAmounts.clear();
