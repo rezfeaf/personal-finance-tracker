@@ -75,6 +75,17 @@ public class Data{
         // TODO: put goalName -> targetAmount into savingsGoals HashMap
         // TODO: print confirmation message
     }
+    /**
+     * Prints all transactions in chronological order by date
+     */
+    public static void printAllTransactions() {
+        // TODO: check if transactionAmounts is empty, print message if so
+        // TODO: get all keys from transactionAmounts into an ArrayList
+        // TODO: sort the ArrayList of keys
+        // TODO: loop through sorted keys and print each transaction neatly
+        // e.g. "ID: 1 | 2025-03-01 | Food | $45.00 | Grocery run"
+    }
+
 
 
 
