@@ -56,6 +56,16 @@ public class Data{
         // TODO: increment nextTransactionID
         // TODO: print confirmation message
     }
+    /**
+     * Sets or updates the monthly budget limit for a category
+     * @param category the category to set a budget for
+     * @param limit the maximum spending amount
+     */
+    public static void setMonthlyBudget(String category, double limit) {
+        // TODO: check that category exists in categories HashMap
+        // TODO: put category -> limit into budgets HashMap
+        // TODO: print confirmation message
+    }
 
 
 
