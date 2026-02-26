@@ -28,4 +28,17 @@ public class Data{
 
     //Making a new variable called nextTransactionID to track every transaction ID
     public static int nextTransactionID = 1;
+
+    //Functions to operate with to do lists, comment to be removed soon
+    /**
+     * Adds a new expense category if it does not already exist
+     * @param category name of the category to add
+     */
+    public static void addCategory(String category) {
+        // TODO: check if categories already contains the key
+        // TODO: if not, put category into categories with 0.0 as starting total
+        // TODO: print success or duplicate message
+    }
+
+
 }
