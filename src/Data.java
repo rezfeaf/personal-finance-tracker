@@ -66,6 +66,16 @@ public class Data{
         // TODO: put category -> limit into budgets HashMap
         // TODO: print confirmation message
     }
+    /**
+     * Sets or updates a savings goal
+     * @param goalName name of the savings goal
+     * @param targetAmount target dollar amount to save toward
+     */
+    public static void setSavingsGoal(String goalName, double targetAmount) {
+        // TODO: put goalName -> targetAmount into savingsGoals HashMap
+        // TODO: print confirmation message
+    }
+
 
 
 
