@@ -1,6 +1,10 @@
 import java.util.*;
 
 public class Advanced {
+    /**
+     * Prints the progress of each savings goal.
+     * Shows percentage completed and remaining amount.
+     */
     public static void saving_progress() {
         if (Data.savingsGoals.size()!=0) {
             for (String name : Data.savingsGoals.keySet()) {
@@ -12,6 +16,10 @@ public class Advanced {
             System.out.println("There is no savings");
         }
     }
+    /**
+     * Prints all transactions in a given category.
+     * @param category the category to search for
+     */
     public static void category_Search(String category){
         if (Data.categories.containsKey(category)){
             for (int id:Data.transactionCategories.keySet()){
@@ -25,6 +33,10 @@ public class Advanced {
             }
         }
     }
+    /**
+     * Finds and prints the day of the week with the highest spending.
+     * Uses a temporary HashMap to sum amounts per day.
+     */
     public static void printHighSpendDays(){
         String topDay="";
         double max=0;
@@ -35,6 +47,7 @@ public class Advanced {
             for (int id:Data.transactionCategories.keySet()){
                 double amount=Data.transactionAmounts.get(id);
                 String dates=Data.transactionDates.get(id);
+                // Extract day of month from "yyyy-mm-dd" and add to day of week
                 String[] parts = dates.split("-");
                 int dayOfMonth = Integer.parseInt(parts[2]);
                 String day = Data.DAYS_OF_THE_WEEK[(dayOfMonth - 1) % 7];
@@ -44,6 +57,7 @@ public class Advanced {
                     daysTotal.put(day,amount);
                 }
             }
+            // Find the day with the highest spending
             for (String day:daysTotal.keySet()){
                 if(daysTotal.get(day)>max){
                     max=daysTotal.get(day);
@@ -53,6 +67,10 @@ public class Advanced {
             System.out.printf("Highest spending day:"+" "+ topDay+"|"+" "+ "Total"+" "+max);
         }
     }
+    /**
+     * Estimates the total spending for the month based on daily average.
+     * Counts unique transaction days to calculate the daily average.
+     */
     public static void printMonthlyForecast(){
         if (Data.transactionAmounts.size()==0){
             System.out.println("There is no transaction yet");
@@ -62,7 +80,7 @@ public class Advanced {
             for (int id:Data.transactionAmounts.keySet()){
                 total=total+Data.transactionAmounts.get(id);
             }
-
+            // Collect unique transaction days
             Set<Integer>days = new HashSet<>();
             for (String date:Data.transactionDates.values()){
                 String[] parts = date.split("-");
@@ -76,20 +94,28 @@ public class Advanced {
 
         }
     }
+    /**
+     * Clears all transaction data for a new month.
+     * Prints a summary of current totals before resetting.
+     */
     public static void cleanSlate(){
         if (Data.transactionAmounts.size()==0){
             System.out.println("No transaction found");
         } else{
+            // Print summary of all categories
             for (String name: Data.categories.keySet()){
                 System.out.println("Summary of your account\n"+"Category:"+" "+name+" "+"Amount:"+" "+Data.categories.get(name));
             }
+            // Clear all transaction maps
             Data.transactionAmounts.clear();
             Data.transactionDates.clear();
             Data.transactionCategories.clear();
             Data.transactionDescriptions.clear();
+            // Reset all category totals
             for (String name:Data.categories.keySet()){
                 Data.categories.put(name,0.0);
             }
+            // Reset savings and transaction ID
             Data.currentSavings=0;
             Data.nextTransactionID=1;
             System.out.println("Monthly data archived and reset successfully");
