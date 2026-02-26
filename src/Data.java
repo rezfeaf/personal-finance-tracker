@@ -1,2 +1,4 @@
-public class Data {
-}
+//Name: Jamal
+
+import java.util.HashMap;
+import java.util.ArrayList;
