@@ -47,16 +47,31 @@ public class Menu {
                     Data.addCategory(category);
                     break;
                 case 2:
-                    System.out.println("Add the Amount of the transaction");
-                    double amount=scan.nextInt();
+                    System.out.println("Enter the Amount of the transaction");
+                    double amount=scan.nextDouble();
                     scan.nextLine();
-                    System.out.println("Add the Category of the transaction");
+                    System.out.println("Enter the Category of the transaction");
                     String categories= scan.nextLine();
-                    System.out.println("Add the Date of the transaction");
+                    System.out.println("Enter the Date of the transaction");
                     String date= scan.nextLine();
-                    System.out.println("Add the Description of the transaction");
+                    System.out.println("Enter the Description of the transaction");
                     String description= scan.nextLine();
                     Data.addTransaction(amount,categories,date,description);
+                    break;
+                case 3:
+                    System.out.println("Enter the category you want to set the budget for");
+                    String cat=scan.nextLine();
+                    System.out.println("Enter the limit of your budget");
+                    double limit=scan.nextDouble();
+                    Data.setMonthlyBudget(cat,limit);
+                    scan.nextLine();
+                    break;
+                case 4:
+                    System.out.println("Enter the name of your saving");
+                    String goalName=scan.nectLine();
+                    System.out.println("Enter the target amount for this goal");
+                    double target= scan.nextDouble();
+                    Data.setSavingsGoal(goalName,target);
                     break;
 
             }
