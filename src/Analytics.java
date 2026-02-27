@@ -50,4 +50,17 @@ public class Analytics {
         // TODO: print ex: "Average Daily Spending: $34.50"
     }
 
+
+
+    /**
+     * Prints the top 5 largest transactions
+     */
+    public static void printTopExpenses() {
+        // TODO: check if transactionAmounts is empty, print message if so
+        // TODO: get all keys into an ArrayList<Integer>
+        // TODO: sort keys by their amount value descending Collections.sort and compare Data.transactionAmounts.get(id)
+        // TODO: loop through top 5 keys and print each transaction
+        // ex: "1. $250.00 Rent 2025-03-01 Monthly rent payment"
+    }
+
 }
