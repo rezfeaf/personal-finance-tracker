@@ -39,6 +39,15 @@ public class Menu {
                     "\n" +
                     "Enter your choice:");
             int choice = scan.nextInt();
+            switch (choice){
+                case 1:
+                    scan.nextLine();
+                    System.out.println("Enter the category you want to add");
+                    String category=scan.nextLine();
+                    Data.addCategory(category);
+                    break;
+
+            }
         }
 
     }
