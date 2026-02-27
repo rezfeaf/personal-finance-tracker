@@ -37,4 +37,17 @@ public class Analytics {
         // ex: "ALERT: Food over budget! Limit: $500.00 Spent: $520.00 Over by: $20.00"
     }
 
+
+
+    /**
+     * Calculates and prints average daily spending for the current month
+     */
+    public static void printMonthlyAverage() {
+        // TODO: check if transactionAmounts is empty print message if so
+        // TODO: loop through Data.transactionAmounts.values() and add up all amounts
+        // TODO: loop through Data.transactionDates.values() and count unique days use a temporary HashMap<String, Integer> to track unique dates
+        // TODO: double average = totalSpent / numberOfUniqueDays
+        // TODO: print ex: "Average Daily Spending: $34.50"
+    }
+
 }
