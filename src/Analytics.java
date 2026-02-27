@@ -16,5 +16,13 @@ public class Analytics {
 
 
 
+    /**
+     * Prints each category as a percentage of total spending
+     */
+    public static void printCategoryBreakdown() {
+        // TODO: check if categories is empty print message if so
+        // TODO: loop through Data.categories.values() to calculate grand total
+        // TODO: print ex: "Food: 45.2%"
+    }
 
 }
