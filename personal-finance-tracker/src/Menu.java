@@ -73,6 +73,19 @@ public class Menu {
                     double target= scan.nextDouble();
                     Data.setSavingsGoal(goalName,target);
                     break;
+                case 5:
+                    Data.printAllTransactions();
+                case 6:
+                    Analytics.printBudgetStatus();
+                case 7:
+                    Analytics.printCategoryBreakdown();
+                case 8:
+                    Analytics.printBudgetAlerts();
+                case 9:
+                    Analytics.printMonthlyAverage();
+                case 10:
+                    Analytics.printTopExpenses();
+
 
             }
         }
