@@ -39,9 +39,9 @@ public class Menu {
                     "\n" +
                     "Enter your choice:");
             int choice = scan.nextInt();
+            scan.nextLine();
             switch (choice){
                 case 1:
-                    scan.nextLine();
                     System.out.println("Enter the category you want to add");
                     String category=scan.nextLine();
                     Data.addCategory(category);
@@ -63,8 +63,8 @@ public class Menu {
                     String cat=scan.nextLine();
                     System.out.println("Enter the limit of your budget");
                     double limit=scan.nextDouble();
-                    Data.setMonthlyBudget(cat,limit);
                     scan.nextLine();
+                    Data.setMonthlyBudget(cat,limit);
                     break;
                 case 4:
                     System.out.println("Enter the name of your saving");
@@ -76,22 +76,30 @@ public class Menu {
                     break;
                 case 5:
                     Data.printAllTransactions();
+                    break;
                 case 6:
                     Analytics.printBudgetStatus();
+                     break;
                 case 7:
                     Analytics.printCategoryBreakdown();
+                    break;
                 case 8:
                     Analytics.printBudgetAlerts();
+                    break;
                 case 9:
                     Analytics.printMonthlyAverage();
+                    break;
                 case 10:
                     Analytics.printTopExpenses();
+                    break;
                 case 11:
                     Advanced.saving_progress();
+                    break;
                 case 12:
                     System.out.println("Enter the Category you want to search");
                     String category_search=scan.nextLine();
                     Advanced.category_Search(category_search);
+                    break;
                 case 13:
                     Advanced.printHighSpendDays();
                     break;
