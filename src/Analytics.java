@@ -25,4 +25,16 @@ public class Analytics {
         // TODO: print ex: "Food: 45.2%"
     }
 
+
+
+    /**
+     * Prints all categories that have exceeded their monthly budget
+     */
+    public static void printBudgetAlerts() {
+        // TODO: check if budgets is empty print message if so
+        // TODO: loop through Data.budgets.keySet()
+        // TODO: if spent > limit print warning
+        // ex: "ALERT: Food over budget! Limit: $500.00 Spent: $520.00 Over by: $20.00"
+    }
+
 }
