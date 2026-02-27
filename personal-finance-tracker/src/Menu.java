@@ -1,2 +1,45 @@
+import java.util.Scanner;
 public class Menu {
+    public static void main(String[] args){
+        Scanner scan =new Scanner(System.in);
+        while (true) {
+            System.out.println("====== Personal Finance Tracker ======\n" +
+                    "\n" +
+                    "1.Add a new Expense Category\n" +
+                    "\n" +
+                    "2.Add a Transaction (Amount, Category, Date, Description)\n" +
+                    "\n" +
+                    "3.Set/Update Monthly Budget\n" +
+                    "\n" +
+                    "4.Set a Savings Goal\n" +
+                    "\n" +
+                    "5.Print all transactions in chronological order\n" +
+                    "\n" +
+                    "6.Print current budget status for all categories\n" +
+                    "\n" +
+                    "7.Category Breakdown (total spending per category as %)\n" +
+                    "\n" +
+                    "8.Budget Alerts (spending over budget)\n" +
+                    "\n" +
+                    "9.Monthly Average (average daily spending)\n" +
+                    "\n" +
+                    "10.Top Expenses (top 5 transactions)\n" +
+                    "\n" +
+                    "11.Savings Progress (percentage & remaining)\n" +
+                    "\n" +
+                    "12.Category Search (list all transactions in a category)\n" +
+                    "\n" +
+                    "13.High-Spend Days (day of week with most spending)\n" +
+                    "\n" +
+                    "14.Forecast (predict end-of-month spending)\n" +
+                    "\n" +
+                    "15.Clean Slate (export & reset monthly data)\n" +
+                    "\n" +
+                    "16.Exit\n" +
+                    "\n" +
+                    "Enter your choice:");
+            int choice = scan.nextInt();
+        }
+
+    }
 }
