@@ -72,6 +72,7 @@ public class Menu {
                     System.out.println("Enter the target amount for this goal");
                     double target= scan.nextDouble();
                     Data.setSavingsGoal(goalName,target);
+                    scan.nextLine();
                     break;
                 case 5:
                     Data.printAllTransactions();
@@ -85,10 +86,30 @@ public class Menu {
                     Analytics.printMonthlyAverage();
                 case 10:
                     Analytics.printTopExpenses();
+                case 11:
+                    Advanced.saving_progress();
+                case 12:
+                    System.out.println("Enter the Category you want to search");
+                    String category_search=scan.nextLine();
+                    Advanced.category_Search(category_search);
+                case 13:
+                    Advanced.printHighSpendDays();
+                    break;
+                case 14:
+                    Advanced.printMonthlyForecast();
+                    break;
+                case 15:
+                    Advanced.cleanSlate();
+                    break;
+                case 16:
+                    System.out.println("System closing....");
+                    return;
+                default:
+                    System.out.println("Invalid choice");
+                    break;
 
 
             }
         }
-
     }
 }
