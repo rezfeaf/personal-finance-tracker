@@ -46,6 +46,18 @@ public class Menu {
                     String category=scan.nextLine();
                     Data.addCategory(category);
                     break;
+                case 2:
+                    System.out.println("Add the Amount of the transaction");
+                    double amount=scan.nextInt();
+                    scan.nextLine();
+                    System.out.println("Add the Category of the transaction");
+                    String categories= scan.nextLine();
+                    System.out.println("Add the Date of the transaction");
+                    String date= scan.nextLine();
+                    System.out.println("Add the Description of the transaction");
+                    String description= scan.nextLine();
+                    Data.addTransaction(amount,categories,date,description);
+                    break;
 
             }
         }
