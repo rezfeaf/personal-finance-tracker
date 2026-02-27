@@ -68,7 +68,7 @@ public class Menu {
                     break;
                 case 4:
                     System.out.println("Enter the name of your saving");
-                    String goalName=scan.nectLine();
+                    String goalName=scan.nextLine();
                     System.out.println("Enter the target amount for this goal");
                     double target= scan.nextDouble();
                     Data.setSavingsGoal(goalName,target);
