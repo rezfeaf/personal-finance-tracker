@@ -9,6 +9,7 @@ public class Analytics {
      * Shows limit amount spent and remaining balance
      */
     public static void printBudgetStatus() {
+
         // Check if budgets is empty
         if (Data.budgets.isEmpty()) {
             System.out.println("No budgets have been set yet.");
@@ -16,14 +17,15 @@ public class Analytics {
         }
 
         System.out.println("\n--BUDGET STATUS--");
+
         // Loop through all categories that have a budget
         for (String category : Data.budgets.keySet()) {
             double limit = Data.budgets.get(category);
             double spent = Data.categories.get(category);
             double remaining = limit - spent;
             System.out.println(category + " | Limit: $" + limit + " | Spent: $" + spent + " | Remaining: $" + remaining);
+
         }
-        System.out.println("-----------------\n");
     }
 
 
@@ -32,9 +34,37 @@ public class Analytics {
      * Prints each category as a percentage of total spending
      */
     public static void printCategoryBreakdown() {
-        // TODO: check if categories is empty print message if so
-        // TODO: loop through Data.categories.values() to calculate grand total
-        // TODO: print ex: "Food: 45.2%"
+        // Check if categories is empty as its the first thing we neeed to check
+        if (Data.categories.isEmpty()) {
+            System.out.println("No categories have been added yet");
+            return;
+        }
+
+        // Calculate grand total spent across all categories | set a double var
+        double grandTotal = 0.0;
+
+        for (String category : Data.categories.keySet()) {
+            grandTotal = grandTotal + Data.categories.get(category);
+        }
+
+        // Check if nothing has been spent yet do with a simple if loop
+        if (grandTotal == 0.0) {
+            System.out.println("No transactions have been logged yet.");
+            return;
+        }
+
+        System.out.println("\n-- CATEGORY BREAKDOWN --");
+        // Calculate and print percentage for each category | just loop through all the categorys
+        for (String category : Data.categories.keySet()) {
+
+            double spent = Data.categories.get(category);
+            double percentage = (spent / grandTotal) * 100;
+
+            // Round to one decimal place
+            percentage = Math.round(percentage * 10.0) / 10.0;
+            System.out.println(category + ": " + percentage + "%");
+
+        }
     }
 
 
