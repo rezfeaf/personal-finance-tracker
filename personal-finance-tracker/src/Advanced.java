@@ -71,9 +71,10 @@ public class Advanced {
      * Estimates the total spending for the month based on daily average.
      * Counts unique transaction days to calculate the daily average.
      */
-    public static void printMonthlyForecast(){
+    public static double printMonthlyForecast(){
         if (Data.transactionAmounts.size()==0){
             System.out.println("There is no transaction yet");
+            return 0;
         } else{
             double total=0;
             int uniquedays=0;
@@ -90,7 +91,8 @@ public class Advanced {
             uniquedays=days.size();
             double dailyAverage = total / uniquedays;
             double forecast = dailyAverage * 30;
-            System.out.println("Forecast:"+" "+forecast+" "+"ny the end of the month");
+            System.out.println("Forecast:"+" "+"by the end of the month is");
+            return forecast;
 
         }
     }
