@@ -9,9 +9,21 @@ public class Analytics {
      * Shows limit amount spent and remaining balance
      */
     public static void printBudgetStatus() {
-        // TODO: check if budgets is empty, print message if so
-        // TODO: loop through Data.budgets.keySet()
-        // TODO: print ex: "Food Limit: $500.00 Spent: $245.00 Remaining: $255.00"
+        // Check if budgets is empty
+        if (Data.budgets.isEmpty()) {
+            System.out.println("No budgets have been set yet.");
+            return;
+        }
+
+        System.out.println("\n--BUDGET STATUS--");
+        // Loop through all categories that have a budget
+        for (String category : Data.budgets.keySet()) {
+            double limit = Data.budgets.get(category);
+            double spent = Data.categories.get(category);
+            double remaining = limit - spent;
+            System.out.println(category + " | Limit: $" + limit + " | Spent: $" + spent + " | Remaining: $" + remaining);
+        }
+        System.out.println("-----------------\n");
     }
 
 
