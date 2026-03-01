@@ -9,7 +9,6 @@ public class Analytics {
      * Shows limit amount spent and remaining balance
      */
     public static void printBudgetStatus() {
-
         // Check if budgets is empty
         if (Data.budgets.isEmpty()) {
             System.out.println("No budgets have been set yet.");
@@ -36,7 +35,7 @@ public class Analytics {
     public static void printCategoryBreakdown() {
         // Check if categories is empty as its the first thing we neeed to check
         if (Data.categories.isEmpty()) {
-            System.out.println("No categories have been added yet");
+            System.out.println("No categories have been added yet.");
             return;
         }
 
@@ -73,10 +72,35 @@ public class Analytics {
      * Prints all categories that have exceeded their monthly budget
      */
     public static void printBudgetAlerts() {
-        // TODO: check if budgets is empty print message if so
-        // TODO: loop through Data.budgets.keySet()
-        // TODO: if spent > limit print warning
-        // ex: "ALERT: Food over budget! Limit: $500.00 Spent: $520.00 Over by: $20.00"
+        // Check if budgets is empty
+        if (Data.budgets.isEmpty()) {
+            System.out.println("No budgets have been set yet.");
+            return;
+        }
+
+        System.out.println("\n-- BUDGET ALERTS --");
+        boolean anyAlerts = false;
+
+        // Loop through all budgets and check if spending exceeds limit
+        for (String category : Data.budgets.keySet()) {
+
+            //Set needs double vars
+            double limit = Data.budgets.get(category);
+            double spent = Data.categories.get(category);
+
+            if (spent > limit) {
+                double overBy = spent - limit;
+                System.out.println("ALERT: " + category + " is over budget");
+                System.out.println("Limit: $" + limit + " | Spent: $" + spent + " | Over by: $" + overBy);
+                anyAlerts = true;
+            }
+
+        }
+
+        if (!anyAlerts) {
+            System.out.println("All categories are within the budget.");
+        }
+
     }
 
 
