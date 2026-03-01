@@ -68,8 +68,11 @@ public class Advanced {
         }
     }
     /**
-     * Estimates the total spending for the month based on daily average.
-     * Counts unique transaction days to calculate the daily average.
+     * Estimates your total spending for the month based on current transactions.
+     * Adds up all the amounts from your recorded transactions.
+     * Counts the number of unique days you spent money.
+     * Calculates the average daily spending and multiplies it by 30 for the forecast.
+     * Prints a message and returns the forecast value for further use.
      */
     public static double printMonthlyForecast(){
         if (Data.transactionAmounts.size()==0){
