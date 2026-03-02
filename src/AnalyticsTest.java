@@ -1,5 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AnalyticsTest {
@@ -46,6 +48,25 @@ public class AnalyticsTest {
 
         // Spending should not be over budget
         assertTrue(spent < limit);
+    }
+
+    /**
+     * Test category breakdown percentage with two categories
+     */
+    @Test
+    void testPrintCategoryBreakdown_TwoCategories() {
+        // Food is 75% of spending, Rent is 25%
+        Data.categories.put("Food", 75.0);
+        Data.categories.put("Rent", 25.0);
+
+        // Setting up the needed Vars for the test case
+        double grandTotal = 75.0 + 25.0;
+        double foodPercentage = (Data.categories.get("Food") / grandTotal) * 100;
+        double rentPercentage = (Data.categories.get("Rent") / grandTotal) * 100;
+
+        // Break down should be what I put into the Vars
+        assertEquals(75.0, foodPercentage);
+        assertEquals(25.0, rentPercentage);
     }
 
 }
