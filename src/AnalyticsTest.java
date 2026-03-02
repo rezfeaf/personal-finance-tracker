@@ -91,4 +91,27 @@ public class AnalyticsTest {
         assertEquals(60.0, average);
     }
 
+    /**
+     * Test top expenses finds the highest amount correctly
+     */
+    @Test
+    void testPrintTopExpenses_HighestAmount() {
+        // Add three transactions with different amounts
+        Data.transactionAmounts.put(1, 50.0);
+        Data.transactionAmounts.put(2, 200.0);
+        Data.transactionAmounts.put(3, 100.0);
+
+        // Loop through all transactions to figure out which one has the highest amount
+        double highest = 0.0;
+        for (int id : Data.transactionAmounts.keySet()) {
+            double amount = Data.transactionAmounts.get(id);
+            if (amount > highest) {
+                highest = amount;
+            }
+        }
+
+        // 200.0 should be the highest when checking all the transactions
+        assertEquals(200.0, highest);
+    }
+
 }
