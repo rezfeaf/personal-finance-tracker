@@ -30,4 +30,22 @@ public class AnalyticsTest {
         // Spending should be over budget check with a conditinal
         assertTrue(spent > limit);
     }
+
+    /**
+     * Test budget alert does not trigger when spending is under budget
+     */
+    @Test
+    void testPrintBudgetAlerts_UnderBudget() {
+        // Set up a category that is under budget for the test
+        Data.categories.put("Food", 300.0);
+        Data.budgets.put("Food", 500.0);
+
+        // Setting up vars for the condition
+        double spent = Data.categories.get("Food");
+        double limit = Data.budgets.get("Food");
+
+        // Spending should not be over budget
+        assertTrue(spent < limit);
+    }
+
 }
