@@ -109,11 +109,36 @@ public class Analytics {
      * Calculates and prints average daily spending for the current month
      */
     public static void printMonthlyAverage() {
-        // TODO: check if transactionAmounts is empty print message if so
-        // TODO: loop through Data.transactionAmounts.values() and add up all amounts
-        // TODO: loop through Data.transactionDates.values() and count unique days use a temporary HashMap<String, Integer> to track unique dates
-        // TODO: double average = totalSpent / numberOfUniqueDays
-        // TODO: print ex: "Average Daily Spending: $34.50"
+        // Check if transactions is empty
+        if (Data.transactionAmounts.isEmpty()) {
+            System.out.println("No transactions have been logged yet.");
+            return;
+        }
+
+        // Add up all transaction amounts | Set a double var
+        double totalSpent = 0.0;
+
+        for (int id : Data.transactionAmounts.keySet()) {
+            totalSpent = totalSpent + Data.transactionAmounts.get(id);
+        }
+
+        // To calculate the daily average we need to know how many unique days have a transaction using a temporary HashMap
+        HashMap<String, Integer> uniqueDays = new HashMap<>();
+        for (int id : Data.transactionDates.keySet()) {
+            String date = Data.transactionDates.get(id);
+            uniqueDays.put(date, 1);
+        }
+
+        int numberOfUniqueDays = uniqueDays.size();
+        double average = totalSpent / numberOfUniqueDays;
+
+        // Round to two decimal places
+        average = Math.round(average * 100.0) / 100.0;
+
+        System.out.println("\n-- MONTHLY AVERAGE --");
+        System.out.println("Average Daily Spending: $" + average);
+        System.out.println("Based on " + numberOfUniqueDays + " days of transactions.");
+
     }
 
 
