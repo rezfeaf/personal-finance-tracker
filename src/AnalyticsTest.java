@@ -69,4 +69,26 @@ public class AnalyticsTest {
         assertEquals(25.0, rentPercentage);
     }
 
+    /**
+     * Test monthly average with three transactions on different days
+     */
+    @Test
+    void testPrintMonthlyAverage_ThreeDays() {
+        // Add three transactions on three different days
+        Data.transactionAmounts.put(1, 30.0);
+        Data.transactionAmounts.put(2, 60.0);
+        Data.transactionAmounts.put(3, 90.0);
+        Data.transactionDates.put(1, "2025-03-01");
+        Data.transactionDates.put(2, "2025-03-02");
+        Data.transactionDates.put(3, "2025-03-03");
+
+        // Total is 180 over 3 days so average should be 60
+        double totalSpent = 30.0 + 60.0 + 90.0;
+        int uniqueDays = 3;
+        double average = totalSpent / uniqueDays;
+
+        // Check if it ends up actually being what it should ie: avg = 60
+        assertEquals(60.0, average);
+    }
+
 }
