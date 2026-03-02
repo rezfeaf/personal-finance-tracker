@@ -147,11 +147,45 @@ public class Analytics {
      * Prints the top 5 largest transactions
      */
     public static void printTopExpenses() {
-        // TODO: check if transactionAmounts is empty, print message if so
-        // TODO: get all keys into an ArrayList<Integer>
-        // TODO: sort keys by their amount value descending Collections.sort and compare Data.transactionAmounts.get(id)
-        // TODO: loop through top 5 keys and print each transaction
-        // ex: "1. $250.00 Rent 2025-03-01 Monthly rent payment"
-    }
+        // Check if transactions is empty | just use a if statment
+        if (Data.transactionAmounts.isEmpty()) {
+            System.out.println("No transactions have been logged yet.");
+            return;
+        }
 
+        // Get all transaction IDs into an ArrayList will make it easy to sort through
+        ArrayList<Integer> ids = new ArrayList<>(Data.transactionAmounts.keySet());
+
+        for (int i = 0; i < ids.size() - 1; i++) {
+            for (int j = i + 1; j < ids.size(); j++) {
+
+                // Get the current ID and its amount
+                int currentID = ids.get(i);
+                double currentAmount = Data.transactionAmounts.get(currentID);
+
+                // Get the next ID and its amount
+                int nextID = ids.get(j);
+                double nextAmount = Data.transactionAmounts.get(nextID);
+
+                // If current amount is less than next amount swap the IDs
+                if (currentAmount < nextAmount) {
+                    ids.set(i, nextID);
+                    ids.set(j, currentID);
+                }
+            }
+        }
+
+        // Print top 5 or fewer if less than 5 transactions exist
+        int limit = Math.min(ids.size(), 5);
+
+        System.out.println("\n-- TOP " + limit + " EXPENSES --");
+        for (int i = 0; i < limit; i++) {
+            int id = ids.get(i);
+            double amount = Data.transactionAmounts.get(id);
+            String category = Data.transactionCategories.get(id);
+            String date = Data.transactionDates.get(id);
+            String description = Data.transactionDescriptions.get(id);
+            System.out.println((i + 1) + ". $" + amount + " | " + category + " | " + date + " | " + description);
+        }
+    }
 }
