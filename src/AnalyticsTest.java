@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AnalyticsTest {
 
@@ -18,9 +19,15 @@ public class AnalyticsTest {
      */
     @Test
     void testPrintBudgetAlerts_OverBudget() {
-        // TODO: put a category into Data.categories with amount OVER the budget limit
-        // TODO: put the same category into Data.budgets with a lower limit
-        // TODO: get spent and limit from the HashMaps
-        // TODO: assertTrue that spent > limit
+        // Set up a category that is over budget for the test
+        Data.categories.put("Food", 600.0);
+        Data.budgets.put("Food", 500.0);
+
+        // Set up simple vars to use for the check
+        double spent = Data.categories.get("Food");
+        double limit = Data.budgets.get("Food");
+
+        // Spending should be over budget check with a conditinal
+        assertTrue(spent > limit);
     }
 }
