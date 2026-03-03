@@ -91,8 +91,17 @@ public class Data{
      */
     public static void setMonthlyBudget(String category, double limit) {
         // TODO: check that category exists in categories HashMap
+        if (!categories.containsKey(category)) {
+            System.out.println("Error: Category '" + category + "' does not exist. Budget not set.");
+            return;
+        }
+
         // TODO: put category -> limit into budgets HashMap
+        budgets.put(category, limit);
+
         // TODO: print confirmation message
+        System.out.println("Success: Monthly budget for '" + category + "' set to $" + limit);
+
     }
     /**
      * Sets or updates a savings goal
