@@ -36,8 +36,15 @@ public class Data{
      */
     public static void addCategory(String category) {
         // TODO: check if categories already contains the key
-        // TODO: if not, put category into categories with 0.0 as starting total
-        // TODO: print success or duplicate message
+        if (categories.containsKey(category)) {
+            // TODO: print success or duplicate message
+            System.out.println("Error: Category '" + category + "' already exists.");
+        } else {
+            // TODO: if not, put category into categories with 0.0 as starting total
+            categories.put(category, 0.0);
+            // TODO: print success or duplicate message
+            System.out.println("Success: Category '" + category + "' has been added.");
+        }
     }
     /**
      * Logs a new transaction into all four parallel HashMaps
