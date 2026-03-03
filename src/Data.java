@@ -35,14 +35,14 @@ public class Data{
      * @param category name of the category to add
      */
     public static void addCategory(String category) {
-        // TODO: check if categories already contains the key
+
         if (categories.containsKey(category)) {
-            // TODO: print success or duplicate message
+
             System.out.println("Error: Category '" + category + "' already exists.");
         } else {
-            // TODO: if not, put category into categories with 0.0 as starting total
+
             categories.put(category, 0.0);
-            // TODO: print success or duplicate message
+
             System.out.println("Success: Category '" + category + "' has been added.");
         }
     }
@@ -54,33 +54,32 @@ public class Data{
      * @param description short description of transaction
      */
     public static void addTransaction(double amount, String category, String date, String description) {
-        // TODO: check that category exists in categories HashMap
+
         if (!categories.containsKey(category)) {
             System.out.println("Error: Category '" + category + "' does not exist. Transaction cancelled.");
             return;
         }
 
-        // TODO: put amount into transactionAmounts with nextTransactionID as key
+
         transactionAmounts.put(nextTransactionID, amount);
 
-        // TODO: put category into transactionCategories with nextTransactionID as key
+
         transactionCategories.put(nextTransactionID, category);
 
-        // TODO: put date into transactionDates with nextTransactionID as key
+
         transactionDates.put(nextTransactionID, date);
 
-        // TODO: put description into transactionDescriptions with nextTransactionID as key
+
         transactionDescriptions.put(nextTransactionID, description);
 
-        // TODO: update categories HashMap to add amount to category running total
+
         double currentTotal = categories.get(category);
         categories.put(category, currentTotal + amount);
 
-        // TODO: increment nextTransactionID
+
         int usedID = nextTransactionID; // Capture for the print message
         nextTransactionID++;
 
-        // TODO: print confirmation message
         System.out.println("Success: Transaction ID " + usedID + " added to " + category + ".");
 
     }
@@ -90,16 +89,16 @@ public class Data{
      * @param limit the maximum spending amount
      */
     public static void setMonthlyBudget(String category, double limit) {
-        // TODO: check that category exists in categories HashMap
+
         if (!categories.containsKey(category)) {
             System.out.println("Error: Category '" + category + "' does not exist. Budget not set.");
             return;
         }
 
-        // TODO: put category -> limit into budgets HashMap
+
         budgets.put(category, limit);
 
-        // TODO: print confirmation message
+
         System.out.println("Success: Monthly budget for '" + category + "' set to $" + limit);
 
     }
@@ -109,10 +108,10 @@ public class Data{
      * @param targetAmount target dollar amount to save toward
      */
     public static void setSavingsGoal(String goalName, double targetAmount) {
-// TODO: put goalName -> targetAmount into savingsGoals HashMap
+
         savingsGoals.put(goalName, targetAmount);
 
-        // TODO: print confirmation message
+
         System.out.println("Success: Savings goal '" + goalName + "' set to $" + targetAmount);
 
     }
@@ -120,19 +119,19 @@ public class Data{
      * Prints all transactions in chronological order by date
      */
     public static void printAllTransactions() {
-        // TODO: check if transactionAmounts is empty, print message if so
+
         if (transactionAmounts.isEmpty()) {
             System.out.println("No transactions found.");
             return;
         }
 
-        // TODO: get all keys from transactionAmounts into an ArrayList
+
         java.util.ArrayList<Integer> sortedIDs = new java.util.ArrayList<>(transactionAmounts.keySet());
 
-        // TODO: sort the ArrayList of keys
+
         java.util.Collections.sort(sortedIDs);
 
-        // TODO: loop through sorted keys and print each transaction neatly
+
         System.out.println("--- All Transactions ---");
         for (Integer id : sortedIDs) {
             String date = transactionDates.get(id);
