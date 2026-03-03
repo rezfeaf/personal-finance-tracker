@@ -121,11 +121,29 @@ public class Data{
      */
     public static void printAllTransactions() {
         // TODO: check if transactionAmounts is empty, print message if so
+        if (transactionAmounts.isEmpty()) {
+            System.out.println("No transactions found.");
+            return;
+        }
+
         // TODO: get all keys from transactionAmounts into an ArrayList
+        java.util.ArrayList<Integer> sortedIDs = new java.util.ArrayList<>(transactionAmounts.keySet());
+
         // TODO: sort the ArrayList of keys
+        java.util.Collections.sort(sortedIDs);
+
         // TODO: loop through sorted keys and print each transaction neatly
-        // e.g. "ID: 1 | 2025-03-01 | Food | $45.00 | Grocery run"
-    }
+        System.out.println("--- All Transactions ---");
+        for (Integer id : sortedIDs) {
+            String date = transactionDates.get(id);
+            String category = transactionCategories.get(id);
+            double amount = transactionAmounts.get(id);
+            String description = transactionDescriptions.get(id);
+
+            // e.g. "ID: 1 | 2025-03-01 | Food | $45.00 | Grocery run"
+            System.out.println("ID: " + id + " | " + date + " | " + category + " | $" + String.format("%.2f", amount) + " | " + description);
+        }
+        }
 
 
 
