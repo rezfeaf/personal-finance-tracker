@@ -109,8 +109,12 @@ public class Data{
      * @param targetAmount target dollar amount to save toward
      */
     public static void setSavingsGoal(String goalName, double targetAmount) {
-        // TODO: put goalName -> targetAmount into savingsGoals HashMap
+// TODO: put goalName -> targetAmount into savingsGoals HashMap
+        savingsGoals.put(goalName, targetAmount);
+
         // TODO: print confirmation message
+        System.out.println("Success: Savings goal '" + goalName + "' set to $" + targetAmount);
+
     }
     /**
      * Prints all transactions in chronological order by date
