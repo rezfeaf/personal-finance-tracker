@@ -55,13 +55,34 @@ public class Data{
      */
     public static void addTransaction(double amount, String category, String date, String description) {
         // TODO: check that category exists in categories HashMap
+        if (!categories.containsKey(category)) {
+            System.out.println("Error: Category '" + category + "' does not exist. Transaction cancelled.");
+            return;
+        }
+
         // TODO: put amount into transactionAmounts with nextTransactionID as key
+        transactionAmounts.put(nextTransactionID, amount);
+
         // TODO: put category into transactionCategories with nextTransactionID as key
+        transactionCategories.put(nextTransactionID, category);
+
         // TODO: put date into transactionDates with nextTransactionID as key
+        transactionDates.put(nextTransactionID, date);
+
         // TODO: put description into transactionDescriptions with nextTransactionID as key
+        transactionDescriptions.put(nextTransactionID, description);
+
         // TODO: update categories HashMap to add amount to category running total
+        double currentTotal = categories.get(category);
+        categories.put(category, currentTotal + amount);
+
         // TODO: increment nextTransactionID
+        int usedID = nextTransactionID; // Capture for the print message
+        nextTransactionID++;
+
         // TODO: print confirmation message
+        System.out.println("Success: Transaction ID " + usedID + " added to " + category + ".");
+
     }
     /**
      * Sets or updates the monthly budget limit for a category
