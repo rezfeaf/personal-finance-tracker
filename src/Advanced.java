@@ -94,7 +94,7 @@ public class Advanced {
             uniquedays=days.size();
             double dailyAverage = total / uniquedays;
             double forecast = dailyAverage * 30;
-            System.out.println("Forecast:"+" "+"by the end of the month is");
+            System.out.println("Forecast:"+" "+forecast+""+"by the end of the month is");
             return forecast;
 
         }
