@@ -1,3 +1,3 @@
-public class Reportable {
-
+public interface Reportable {
+    public String getSummary();
 }
