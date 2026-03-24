@@ -1,3 +1,10 @@
+/**
+ * A spending category that keeps track of how much has been spent
+ * and whether a budget limit has been set. Categories can be sorted
+ * alphabetically using compareTo.
+ *
+ * @author Abdulrehman
+ */
 public class Category extends FinancialItem implements Comparable<Category> {
     private double totalSpent;
     private double budgetLimit;

@@ -1,3 +1,11 @@
+/**
+ * Represents a single transaction the user has made. Stores all
+ * the details like amount, category, date, and description. Replaces
+ * the four parallel HashMaps from the old Data.java. Transactions
+ * sort by amount descending so the biggest expenses show up first.
+ *
+ * @author Abdulrehman
+ */
 public class Transaction implements Reportable, Comparable<Transaction> {
     private int id;
     private double amount;
