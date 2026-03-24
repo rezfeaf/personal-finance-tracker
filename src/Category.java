@@ -43,6 +43,7 @@ public class Category extends FinancialItem implements Comparable<Category> {
     public String getDetails(){
         return "Name:"+name+""+"Total spent:"+totalSpent+""+"Budget limit:"+ budgetLimit;
     }
+    @Override
     public int compareTo(Category other){
         return this.getName().compareTo(other.getName());
     }
