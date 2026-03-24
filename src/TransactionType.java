@@ -5,6 +5,8 @@
  * @author Abdulrehman
  */
 public enum TransactionType {
-         INCOME,
-         EXPENSE
+    /** Money coming in. */
+    INCOME,
+    /** Money going out. */
+    EXPENSE
 }
