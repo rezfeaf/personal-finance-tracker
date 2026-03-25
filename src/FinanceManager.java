@@ -116,9 +116,9 @@ public class FinanceManager {
      * @return the Category object if found, null otherwise
      */
     public Category getCategoryByName(String name) {
-        for (Category c : categories) {
-            if (c.getName().equalsIgnoreCase(name)) {
-                return c;
+        for (Category category : categories) {
+            if (category.getName().equalsIgnoreCase(name)) {
+                return category;
             }
         }
         return null;
@@ -137,16 +137,16 @@ public class FinanceManager {
      * @param type TransactionType.INCOME or TransactionType.EXPENSE
      */
     public void addTransaction(double amount, String categoryName, String date, String description, TransactionType type) {
-        Category cat = getCategoryByName(categoryName);
+        Category category = getCategoryByName(categoryName);
 
-        if (cat == null) {
+        if (category == null) {
             System.out.println("Error: Category '" + categoryName + "' not found. Transaction cancelled.");
             return;
         }
 
-        Transaction t = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
-        transactions.add(t);
-        cat.addSpending(amount);
+        Transaction transaction = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
+        transactions.add(transaction);
+        category.addSpending(amount);
         System.out.println("Success: Transaction ID " + nextTransactionID + " added to " + categoryName + ".");
 
         nextTransactionID++;
@@ -163,14 +163,14 @@ public class FinanceManager {
      * @param limit the maximum spending amount
      */
     public void setMonthlyBudget(String categoryName, double limit) {
-        Category cat = getCategoryByName(categoryName);
+        Category category = getCategoryByName(categoryName);
 
-        if (cat == null) {
+        if (category == null) {
             System.out.println("Error: Category '" + categoryName + "' not found. Budget not set.");
             return;
         }
 
-        cat.setBudgetLimit(limit);
+        category.setBudgetLimit(limit);
         System.out.println("Success: Monthly budget for '" + categoryName + "' set to $" + limit);
     }
 
@@ -187,6 +187,66 @@ public class FinanceManager {
     public void addSavingsGoal(String name, double target) {
         savingsGoals.add(new SavingsGoal(name, target));
         System.out.println("Success: Savings goal '" + name + "' added with target $" + target);
+    }
+
+    // -----
+    // PRINT METHODS
+    // -----
+
+    /**
+     * Prints all transactions sorted by amount descending
+     * Uses Transaction.compareTo which sorts by amount descending
+     */
+    public void printAllTransactions() {
+        if (transactions.isEmpty()) {
+            System.out.println("No transactions found.");
+            return;
+        }
+
+        ArrayList<Transaction> sorted = new ArrayList<>(transactions);
+        Collections.sort(sorted);
+        System.out.println("--- All Transactions ---");
+
+        for (Transaction transaction : sorted) {
+            System.out.println(transaction.getSummary());
+        }
+    }
+
+    /**
+     * Clears all transaction data for a fresh month.
+     * Prints a summary of current category totals before resetting.
+     */
+    public void cleanSlate() {
+        if (transactions.isEmpty()) {
+            System.out.println("No transactions found.");
+            return;
+        }
+
+        System.out.println("Summary before reset:");
+        for (Category category : categories) {
+            System.out.println(category.getDetails());
+        }
+
+        transactions.clear();
+        for (Category category : categories) {
+            category.resetSpending();
+        }
+
+        currentSavings = 0;
+        nextTransactionID = 1;
+        System.out.println("Monthly data reset successfully.");
+    }
+
+    /**
+     * Returns a string representation of the FinanceManager state
+     * @return summary string showing counts of stored data
+     */
+    @Override
+    public String toString() {
+        return "FinanceManager | Transactions: " + transactions.size()
+                + " | Categories: " + categories.size()
+                + " | Savings Goals: " + savingsGoals.size()
+                + " | Current Savings: $" + currentSavings;
     }
 
 
