@@ -93,4 +93,35 @@ public class FinanceManager {
         nextTransactionID = id;
     }
 
+    // -----
+    // CATEGORY METHODS
+    // -----
+
+    /**
+     * Adds a new expense category if it does not already exist
+     * @param name name of the category to add
+     */
+    public void addCategory(String name) {
+        if (getCategoryByName(name) != null) {
+            System.out.println("Error: Category '" + name + "' already exists.");
+            return;
+        }
+        categories.add(new Category(name));
+        System.out.println("Success: Category '" + name + "' added.");
+    }
+
+    /**
+     * Finds and returns a category by name case insensitive
+     * @param name the category name to search for
+     * @return the Category object if found, null otherwise
+     */
+    public Category getCategoryByName(String name) {
+        for (Category c : categories) {
+            if (c.getName().equalsIgnoreCase(name)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
 }
