@@ -33,4 +33,64 @@ public class FinanceManager {
         nextTransactionID = 1;
     }
 
+    // -----
+    // ACCESS TO A CLASS PRIVATE FIELDS (getters and setters)
+    // -----
+
+    /**
+     * Returns the list of all transactions
+     * @return ArrayList of Transaction objects
+     */
+    public ArrayList<Transaction> getTransactions() {
+        return transactions;
+    }
+
+    /**
+     * Returns the list of all categories
+     * @return ArrayList of Category objects
+     */
+    public ArrayList<Category> getCategories() {
+        return categories;
+    }
+
+    /**
+     * Returns the list of all savings goals
+     * @return ArrayList of SavingsGoal objects
+     */
+    public ArrayList<SavingsGoal> getSavingsGoals() {
+        return savingsGoals;
+    }
+
+    /**
+     * Returns the current savings amount
+     * @return current savings as double
+     */
+    public double getCurrentSavings() {
+        return currentSavings;
+    }
+
+    /**
+     * Sets the current savings amount
+     * @param amount the new savings amount
+     */
+    public void setCurrentSavings(double amount) {
+        currentSavings = amount;
+    }
+
+    /**
+     * Returns the next available transaction ID
+     * @return next transaction ID as int
+     */
+    public int getNextTransactionID() {
+        return nextTransactionID;
+    }
+
+    /**
+     * Sets the next transaction ID used when loading from CSV
+     * @param id the ID to set
+     */
+    public void setNextTransactionID(int id) {
+        nextTransactionID = id;
+    }
+
 }
