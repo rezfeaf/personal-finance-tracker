@@ -1,4 +1,13 @@
 import java.util.Scanner;
+
+/**
+ * Main
+ *
+ * @author Lucas Chow
+ * @date March 2026
+ * @tutorial T10
+ */
+
 public class Main {
     public static void main(String[] args){
 
