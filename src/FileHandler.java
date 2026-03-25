@@ -101,4 +101,46 @@ public class FileHandler {
 
         return fm;
     }
+    public static FinanceManager loadFromCSV(String filename) {
+        FinanceManager fm = new FinanceManager();
+        try {
+            BufferedReader catR = new BufferedReader(
+                    new FileReader(filename + "_categories.csv"));
+            String line;
+            while ((line = catR.readLine()) != null) {
+                String[] p = line.split(",");
+                Category c = new Category(p[0]);
+                c.addSpending(Double.parseDouble(p[1]));
+                c.setBudgetLimit(Double.parseDouble(p[2]));
+                fm.getCategories().add(c);
+            }
+            catR.close();
+
+            BufferedReader txR = new BufferedReader(
+                    new FileReader(filename + "_transactions.csv"));
+            while ((line = txR.readLine()) != null) {
+                String[] p = line.split(",");
+                Transaction t = new Transaction(Integer.parseInt(p[0]),
+                        Double.parseDouble(p[1]), p[2], p[3], p[4],
+                        TransactionType.valueOf(p[5]));
+                fm.getTransactions().add(t);
+            }
+            txR.close();
+
+            BufferedReader savR = new BufferedReader(
+                    new FileReader(filename + "_savings.csv"));
+            while ((line = savR.readLine()) != null) {
+                String[] p = line.split(",");
+                fm.addSavingsGoal(p[0], Double.parseDouble(p[1]));
+            }
+            savR.close();
+
+            System.out.println("Loaded from " + filename + "_*.csv");
+        } catch (IOException e) {
+            System.out.println("Load error: " + e.getMessage());
+        }
+        return fm;
+    }
 }
+
+
