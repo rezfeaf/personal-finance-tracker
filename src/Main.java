@@ -1,7 +1,15 @@
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args){
-        Scanner scan =new Scanner(System.in);
+
+        FinanceManager fm;
+        if (args.length > 0) {
+            fm = FileHandler.loadFromCSV(args[0]);
+        } else {
+            fm = new FinanceManager();
+        }
+
+        Scanner scan = new Scanner(System.in);
         
         while (true) {
             System.out.println("----- PERSONAL FINANCE TRACKER -----");
