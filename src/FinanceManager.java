@@ -124,4 +124,34 @@ public class FinanceManager {
         return null;
     }
 
+    // -----
+    // TRANSACTION METHODS
+    // -----
+
+    /**
+     * Adds a new transaction and updates the category spending total
+     * @param amount dollar amount of the transaction
+     * @param categoryName category this transaction belongs to
+     * @param date date of the transaction as a String eg "2025-03-01"
+     * @param description short description of the transaction
+     * @param type TransactionType.INCOME or TransactionType.EXPENSE
+     */
+    public void addTransaction(double amount, String categoryName, String date, String description, TransactionType type) {
+        Category cat = getCategoryByName(categoryName);
+
+        if (cat == null) {
+            System.out.println("Error: Category '" + categoryName + "' not found. Transaction cancelled.");
+            return;
+        }
+
+        Transaction t = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
+        transactions.add(t);
+        cat.addSpending(amount);
+        System.out.println("Success: Transaction ID " + nextTransactionID + " added to " + categoryName + ".");
+
+        nextTransactionID++;
+
+    }
+
+
 }
