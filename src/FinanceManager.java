@@ -153,5 +153,26 @@ public class FinanceManager {
 
     }
 
+    // -----
+    // BUDGET METHODS
+    // -----
+
+    /**
+     * Sets or updates the monthly budget limit for a category
+     * @param categoryName the category to set a budget for
+     * @param limit the maximum spending amount
+     */
+    public void setMonthlyBudget(String categoryName, double limit) {
+        Category cat = getCategoryByName(categoryName);
+
+        if (cat == null) {
+            System.out.println("Error: Category '" + categoryName + "' not found. Budget not set.");
+            return;
+        }
+
+        cat.setBudgetLimit(limit);
+        System.out.println("Success: Monthly budget for '" + categoryName + "' set to $" + limit);
+    }
+
 
 }
