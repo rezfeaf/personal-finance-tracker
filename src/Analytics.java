@@ -1,190 +1,135 @@
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.HashSet;
 
+/**
+ * Analytics.java
+ * Analytical reporting methods for the Personal Finance Tracker.
+ * Rewritten to use FinanceManager instead of old static Data fields.
+ *
+ */
 public class Analytics {
 
     /**
-     * Prints the current budget status for all categories
-     * Shows limit amount spent and remaining balance
+     * Prints the budget status for all categories that have a budget.
+     *
+     * @param fm the FinanceManager holding all program data
      */
-    public static void printBudgetStatus() {
-        // Check if budgets is empty
-        if (Data.budgets.isEmpty()) {
-            System.out.println("No budgets have been set yet.");
+    public static void printBudgetStatus(FinanceManager fm) {
+        if (fm.getCategories().isEmpty()) {
+            System.out.println("No budgets set yet.");
             return;
         }
 
-        System.out.println("\n--BUDGET STATUS--");
-
-        // Loop through all categories that have a budget
-        for (String category : Data.budgets.keySet()) {
-            double limit = Data.budgets.get(category);
-            double spent = Data.categories.get(category);
-            double remaining = limit - spent;
-            System.out.println(category + " | Limit: $" + limit + " | Spent: $" + spent + " | Remaining: $" + remaining);
-
+        System.out.println("\n-- BUDGET STATUS --");
+        for (Category category : fm.getCategories()) {
+            if (category.hasBudget()) {
+                double remaining = category.getBudgetLimit() - category.getTotalSpent();
+                System.out.println(category.getName()
+                        + " | Limit: $" + category.getBudgetLimit()
+                        + " | Spent: $" + category.getTotalSpent()
+                        + " | Remaining: $" + remaining);
+            }
         }
     }
 
-
-
     /**
-     * Prints each category as a percentage of total spending
+     * Prints each category as a percentage of total spending.
+     *
+     * @param fm the FinanceManager holding all program data
      */
-    public static void printCategoryBreakdown() {
-        // Check if categories is empty as its the first thing we neeed to check
-        if (Data.categories.isEmpty()) {
-            System.out.println("No categories have been added yet.");
-            return;
-        }
-
-        // Calculate grand total spent across all categories | set a double var
+    public static void printCategoryBreakdown(FinanceManager fm) {
         double grandTotal = 0.0;
 
-        for (String category : Data.categories.keySet()) {
-            grandTotal = grandTotal + Data.categories.get(category);
+        for (Category category : fm.getCategories()) {
+            grandTotal += category.getTotalSpent();
         }
 
-        // Check if nothing has been spent yet do with a simple if loop
         if (grandTotal == 0.0) {
-            System.out.println("No transactions have been logged yet.");
+            System.out.println("No spending yet.");
             return;
         }
 
         System.out.println("\n-- CATEGORY BREAKDOWN --");
-        // Calculate and print percentage for each category | just loop through all the categorys
-        for (String category : Data.categories.keySet()) {
-
-            double spent = Data.categories.get(category);
-            double percentage = (spent / grandTotal) * 100;
-
-            // Round to one decimal place
-            percentage = Math.round(percentage * 10.0) / 10.0;
-            System.out.println(category + ": " + percentage + "%");
-
+        for (Category category : fm.getCategories()) {
+            double percentage =
+                    Math.round((category.getTotalSpent() / grandTotal) * 1000.0) / 10.0;
+            System.out.println(category.getName() + ": " + percentage + "%");
         }
     }
 
-
-
     /**
-     * Prints all categories that have exceeded their monthly budget
+     * Prints all categories that are over budget.
+     *
+     * @param fm the FinanceManager holding all program data
      */
-    public static void printBudgetAlerts() {
-        // Check if budgets is empty
-        if (Data.budgets.isEmpty()) {
-            System.out.println("No budgets have been set yet.");
-            return;
-        }
-
-        System.out.println("\n-- BUDGET ALERTS --");
+    public static void printBudgetAlerts(FinanceManager fm) {
         boolean anyAlerts = false;
 
-        // Loop through all budgets and check if spending exceeds limit
-        for (String category : Data.budgets.keySet()) {
-
-            //Set needs double vars
-            double limit = Data.budgets.get(category);
-            double spent = Data.categories.get(category);
-
-            if (spent > limit) {
-                double overBy = spent - limit;
-                System.out.println("ALERT: " + category + " is over budget");
-                System.out.println("Limit: $" + limit + " | Spent: $" + spent + " | Over by: $" + overBy);
+        System.out.println("\n-- BUDGET ALERTS --");
+        for (Category category : fm.getCategories()) {
+            if (category.isOverBudget()) {
+                double over = category.getTotalSpent() - category.getBudgetLimit();
+                System.out.println("ALERT: " + category.getName()
+                        + " is over budget by $" + over);
                 anyAlerts = true;
             }
-
         }
 
         if (!anyAlerts) {
-            System.out.println("All categories are within the budget.");
+            System.out.println("All categories within budget.");
         }
-
     }
 
-
-
     /**
-     * Calculates and prints average daily spending for the current month
+     * Prints the average daily spending based on unique transaction dates.
+     *
+     * @param fm the FinanceManager holding all program data
      */
-    public static void printMonthlyAverage() {
-        // Check if transactions is empty
-        if (Data.transactionAmounts.isEmpty()) {
-            System.out.println("No transactions have been logged yet.");
+    public static void printMonthlyAverage(FinanceManager fm) {
+        ArrayList<Transaction> transactions = fm.getTransactions();
+
+        if (transactions.isEmpty()) {
+            System.out.println("No transactions yet.");
             return;
         }
 
-        // Add up all transaction amounts | Set a double var
-        double totalSpent = 0.0;
+        double total = 0.0;
+        HashSet<String> uniqueDays = new HashSet<>();
 
-        for (int id : Data.transactionAmounts.keySet()) {
-            totalSpent = totalSpent + Data.transactionAmounts.get(id);
+        for (Transaction transaction : transactions) {
+            total += transaction.getAmount();
+            uniqueDays.add(transaction.getDate());
         }
 
-        // To calculate the daily average we need to know how many unique days have a transaction using a temporary HashMap
-        HashMap<String, Integer> uniqueDays = new HashMap<>();
-        for (int id : Data.transactionDates.keySet()) {
-            String date = Data.transactionDates.get(id);
-            uniqueDays.put(date, 1);
-        }
-
-        int numberOfUniqueDays = uniqueDays.size();
-        double average = totalSpent / numberOfUniqueDays;
-
-        // Round to two decimal places
-        average = Math.round(average * 100.0) / 100.0;
+        double average = Math.round((total / uniqueDays.size()) * 100.0) / 100.0;
 
         System.out.println("\n-- MONTHLY AVERAGE --");
         System.out.println("Average Daily Spending: $" + average);
-        System.out.println("Based on " + numberOfUniqueDays + " days of transactions.");
-
+        System.out.println("Based on " + uniqueDays.size() + " days.");
     }
 
-
-
     /**
-     * Prints the top 5 largest transactions
+     * Prints up to the top 5 expenses, sorted highest first.
+     *
+     * @param fm the FinanceManager holding all program data
      */
-    public static void printTopExpenses() {
-        // Check if transactions is empty | just use a if statment
-        if (Data.transactionAmounts.isEmpty()) {
-            System.out.println("No transactions have been logged yet.");
+    public static void printTopExpenses(FinanceManager fm) {
+        ArrayList<Transaction> transactions = fm.getTransactions();
+
+        if (transactions.isEmpty()) {
+            System.out.println("No transactions yet.");
             return;
         }
 
-        // Get all transaction IDs into an ArrayList will make it easy to sort through
-        ArrayList<Integer> ids = new ArrayList<>(Data.transactionAmounts.keySet());
+        ArrayList<Transaction> sorted = new ArrayList<>(transactions);
+        Collections.sort(sorted);
 
-        for (int i = 0; i < ids.size() - 1; i++) {
-            for (int j = i + 1; j < ids.size(); j++) {
-
-                // Get the current ID and its amount
-                int currentID = ids.get(i);
-                double currentAmount = Data.transactionAmounts.get(currentID);
-
-                // Get the next ID and its amount
-                int nextID = ids.get(j);
-                double nextAmount = Data.transactionAmounts.get(nextID);
-
-                // If current amount is less than next amount swap the IDs
-                if (currentAmount < nextAmount) {
-                    ids.set(i, nextID);
-                    ids.set(j, currentID);
-                }
-            }
-        }
-
-        // Print top 5 or fewer if less than 5 transactions exist
-        int limit = Math.min(ids.size(), 5);
+        int limit = Math.min(sorted.size(), 5);
 
         System.out.println("\n-- TOP " + limit + " EXPENSES --");
         for (int i = 0; i < limit; i++) {
-            int id = ids.get(i);
-            double amount = Data.transactionAmounts.get(id);
-            String category = Data.transactionCategories.get(id);
-            String date = Data.transactionDates.get(id);
-            String description = Data.transactionDescriptions.get(id);
-            System.out.println((i + 1) + ". $" + amount + " | " + category + " | " + date + " | " + description);
+            System.out.println((i + 1) + ". " + sorted.get(i).getSummary());
         }
     }
 }
