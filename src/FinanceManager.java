@@ -175,4 +175,19 @@ public class FinanceManager {
     }
 
 
+    // -----
+    // SAVINGS METHODS
+    // -----
+
+    /**
+     * Adds a new savings goal
+     * @param name name of the savings goal
+     * @param target target dollar amount to save toward
+     */
+    public void addSavingsGoal(String name, double target) {
+        savingsGoals.add(new SavingsGoal(name, target));
+        System.out.println("Success: Savings goal '" + name + "' added with target $" + target);
+    }
+
+
 }
