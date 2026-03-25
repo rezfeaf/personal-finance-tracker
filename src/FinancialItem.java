@@ -42,7 +42,7 @@ public abstract class FinancialItem {
      *
      * @return formatted details string
      */
-    abstract String getDetails();
+    public abstract String getDetails();
 
     /**
      * Returns a string representation by calling getDetails().
