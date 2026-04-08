@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+
+     main.fxml
+     Primary window layout: MenuBar on top, VBox of buttons on left, TextArea output in centre.
+
+     Author: Lucas Chow
+     Date: April 2026
+     Tutorial: T10
+
+-->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="MainController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File"/>
+                <Menu text="Help"/>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox spacing="8" style="-fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets top="12" right="10" bottom="12" left="10"/>
+            </padding>
+            <Label text="VIEW / REPORTS" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #555555;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="6">
+            <padding>
+                <Insets top="10" right="12" bottom="10" left="12"/>
+            </padding>
+            <Label text="Output" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+            <TextArea fx:id="outputArea"
+                      editable="false"
+                      wrapText="true"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+        </VBox>
+    </center>
+
+</BorderPane>
