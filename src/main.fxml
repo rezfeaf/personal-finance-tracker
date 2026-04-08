@@ -18,6 +18,8 @@
             fx:controller="MainController"
             prefWidth="900" prefHeight="600">
 
+
+
     <!-- TOP: Menu Bar -->
 
     <top>
@@ -45,12 +47,47 @@
         </MenuBar>
     </top>
 
+
+
+    <!-- LEFT: View Buttons -->
+
     <left>
         <VBox spacing="8" style="-fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 1 0 0;">
             <padding>
                 <Insets top="12" right="10" bottom="12" left="10"/>
             </padding>
+
+            <!-- Section label -->
             <Label text="VIEW / REPORTS" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #555555;"/>
+
+            <Button fx:id="btnAllTransactions" text="All Transactions" onAction="#handleAllTransactions" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnBudgetStatus" text="Budget Status" onAction="#handleBudgetStatus" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnCategoryBreakdown" text="Category Breakdown" onAction="#handleCategoryBreakdown" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnBudgetAlerts" text="Budget Alerts" onAction="#handleBudgetAlerts" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnMonthlyAverage" text="Monthly Average" onAction="#handleMonthlyAverage" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnTopExpenses" text="Top 5 Expenses" onAction="#handleTopExpenses" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnSavingsProgress" text="Savings Progress" onAction="#handleSavingsProgress" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Button fx:id="btnHighSpendDays" text="High Spend Days" onAction="#handleHighSpendDays" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Separator/>
+
+            <!-- Category search -->
+            <Label text="Category Search" style="-fx-font-size: 11px;"/>
+            <TextField fx:id="categorySearchField" promptText="Category name"/>
+            <Button fx:id="btnCategorySearch" text="Search" onAction="#handleCategorySearch" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+
+            <Separator/>
+
+            <!-- Add data launcher -->
+            <Button fx:id="btnAddData" text=" + Add Data…" onAction="#handleOpenAddData" maxWidth="Infinity" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;"/>
+
         </VBox>
     </left>
 
