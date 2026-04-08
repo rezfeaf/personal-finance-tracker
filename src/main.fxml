@@ -91,17 +91,23 @@
         </VBox>
     </left>
 
+
+
+    <!-- CENTRE: Output Area -->
+
     <center>
         <VBox spacing="6">
+
             <padding>
                 <Insets top="10" right="12" bottom="10" left="12"/>
             </padding>
+
             <Label text="Output" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
-            <TextArea fx:id="outputArea"
-                      editable="false"
-                      wrapText="true"
-                      VBox.vgrow="ALWAYS"
-                      style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+
+            <TextArea fx:id="outputArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+
+            <Button fx:id="btnClear" text="Clear Output" onAction="#handleClearOutput" style="-fx-cursor: hand;"/>
+
         </VBox>
     </center>
 
