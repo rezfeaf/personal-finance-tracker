@@ -18,11 +18,29 @@
             fx:controller="MainController"
             prefWidth="900" prefHeight="600">
 
+    <!-- TOP: Menu Bar -->
+
     <top>
         <MenuBar>
             <menus>
-                <Menu text="File"/>
-                <Menu text="Help"/>
+
+                <Menu text="File">
+                    <items>
+                        <MenuItem fx:id="menuSave" text="Save Data" onAction="#handleSave"/>
+                        <MenuItem fx:id="menuLoad" text="Load Data" onAction="#handleLoad"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem fx:id="menuClean" text="Clean Slate" onAction="#handleCleanSlate"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem fx:id="menuQuit" text="Quit" onAction="#handleQuit"/>
+                    </items>
+                </Menu>
+
+                <Menu text="Help">
+                    <items>
+                        <MenuItem fx:id="menuAbout" text="About" onAction="#handleAbout"/>
+                    </items>
+                </Menu>
+
             </menus>
         </MenuBar>
     </top>
