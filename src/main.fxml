@@ -44,14 +44,15 @@
 
     <!-- LEFT: side panel -->
     <left>
-        <VBox spacing="8"
+        <VBox spacing="4"
               style="-fx-background-color: #2b2d42; -fx-border-color: #ef233c; -fx-border-width: 0 2 0 0;">
             <padding>
                 <Insets top="12" right="10" bottom="12" left="10"/>
             </padding>
 
-            <Label text="VIEW / REPORTS"
-                   style="-fx-font-weight: bold; -fx-font-size: 10px; -fx-text-fill: #8d99ae;"/>
+            <!-- GROUP 1: Basic Views -->
+            <Label text="OVERVIEW"
+                   style="-fx-font-weight: bold; -fx-font-size: 10px; -fx-text-fill: #8d99ae; -fx-padding: 4 0 2 0;"/>
 
             <Button fx:id="btnAllTransactions"
                     text="All Transactions"
@@ -64,6 +65,19 @@
                     onAction="#handleBudgetStatus"
                     maxWidth="Infinity"
                     styleClass="side-button"/>
+
+            <Button fx:id="btnSavingsProgress"
+                    text="Savings Progress"
+                    onAction="#handleSavingsProgress"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
+
+            <!-- Divider -->
+            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.3; -fx-padding: 2 0 2 0;"/>
+
+            <!-- GROUP 2: Analytics -->
+            <Label text="ANALYTICS"
+                   style="-fx-font-weight: bold; -fx-font-size: 10px; -fx-text-fill: #8d99ae; -fx-padding: 4 0 2 0;"/>
 
             <Button fx:id="btnCategoryBreakdown"
                     text="Category Breakdown"
@@ -89,22 +103,18 @@
                     maxWidth="Infinity"
                     styleClass="side-button"/>
 
-            <Button fx:id="btnSavingsProgress"
-                    text="Savings Progress"
-                    onAction="#handleSavingsProgress"
-                    maxWidth="Infinity"
-                    styleClass="side-button"/>
-
             <Button fx:id="btnHighSpendDays"
                     text="High Spend Days"
                     onAction="#handleHighSpendDays"
                     maxWidth="Infinity"
                     styleClass="side-button"/>
 
-            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.4;"/>
+            <!-- Divider -->
+            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.3; -fx-padding: 2 0 2 0;"/>
 
-            <Label text="Category Search"
-                   style="-fx-font-size: 11px; -fx-text-fill: #8d99ae;"/>
+            <!-- GROUP 3: Search -->
+            <Label text="CATEGORY SEARCH"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8d99ae; -fx-padding: 4 0 2 0;"/>
 
             <TextField fx:id="categorySearchField"
                        promptText="Category name"
@@ -116,7 +126,11 @@
                     maxWidth="Infinity"
                     styleClass="side-button"/>
 
-            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.4;"/>
+            <!-- Spacer to push Add Data to bottom -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Divider -->
+            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.3;"/>
 
             <Button fx:id="btnAddData"
                     text="+ Add Data..."
