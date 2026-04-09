@@ -118,7 +118,7 @@ public class MainController implements Initializable {
     private void printHeader(String title) {
         outputArea.clear();
         print("--------------------------------------");
-        print("  " + title);
+        print("           " + title);
         print("--------------------------------------");
     }
 
