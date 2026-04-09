@@ -10,10 +10,7 @@
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 
 import java.io.File;
@@ -187,7 +184,26 @@ public class MainController implements Initializable {
         }
     }
 
-    @FXML private void handleCleanSlate() { print("Clean Slate clicked (not yet implemented)"); }
+    /**
+     * Triggers a clean-slate reset with a confirmation dialog.
+     * The actual reset is performed by FinanceManager.cleanSlate().
+     */
+    @FXML
+    private void handleCleanSlate() {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Clean Slate");
+        confirm.setHeaderText("Reset all monthly data?");
+        confirm.setContentText("This will clear all transactions and reset category totals.\nThis cannot be undone.");
+
+        confirm.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                financeManager.cleanSlate();
+                printHeader("Clean Slate");
+                print("All monthly data has been reset.");
+            }
+        });
+    }
+
     @FXML private void handleQuit() { Platform.exit(); }
 
     @FXML
