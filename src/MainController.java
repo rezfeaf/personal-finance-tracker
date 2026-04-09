@@ -9,11 +9,16 @@
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -359,6 +364,44 @@ public class MainController implements Initializable {
     @FXML
     private void handleClearOutput() {
         outputArea.clear();
+    }
+
+
+
+    // Second Window Launcher
+
+    /**
+     * Opens the Add Data second window (addData.fxml).
+     * Passes a reference to this controller so AddDataController can call
+     * back to refreshAllTransactions() after data is added.
+     */
+    @FXML
+    private void handleOpenAddData() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("addData.fxml"));
+            Parent root = loader.load();
+
+            // Give the second controller access to the shared FinanceManager
+            // and a back-reference so it can refresh the main view after adding data
+            AddDataController addCtrl = loader.getController();
+            addCtrl.setFinanceManager(financeManager);
+            addCtrl.setMainController(this);
+
+            Stage stage = new Stage();
+            stage.setTitle("Add Data");
+            stage.setScene(new Scene(root, 520, 480));
+            stage.setMinWidth(400);
+            stage.setMinHeight(380);
+            stage.show();
+
+        } catch (IOException e) {
+            // Show error popup if the second window fails to open
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Window Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Could not open Add Data window:\n" + e.getMessage());
+            alert.showAndWait();
+        }
     }
 
 
