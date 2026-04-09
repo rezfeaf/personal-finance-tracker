@@ -212,12 +212,15 @@ public class MainController implements Initializable {
         Platform.exit();
     }
 
+    /**
+     * Shows a brief About dialog with project information.
+     */
     @FXML
     private void handleAbout() {
         Alert about = new Alert(Alert.AlertType.INFORMATION);
         about.setTitle("About");
         about.setHeaderText("Personal Finance Tracker");
-        about.setContentText("CPSC 233 W26 — Demo 3\nBuilt with Java 25 + JavaFX.");
+        about.setContentText("CPSC 233 W26 — Demo 3\n\n" + "Track your income, expenses, budgets, and savings goals.\n\n" + "Built with Java 25 + JavaFX.");
         about.showAndWait();
     }
 
