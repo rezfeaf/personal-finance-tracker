@@ -151,8 +151,7 @@ public class MainController implements Initializable {
     private void handleSave() {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Save Finance Data");
-        chooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("CSV prefix (pick any location)", "*.*"));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV prefix (pick any location)", "*.*"));
         File file = chooser.showSaveDialog(outputArea.getScene().getWindow());
 
         if (file != null) {
@@ -163,7 +162,31 @@ public class MainController implements Initializable {
         }
     }
 
-    @FXML private void handleLoad() { print("Load clicked (not yet implemented)"); }
+    /**
+     * Opens a file-chooser dialog so the user can pick a CSV prefix to load from.
+     * After loading, refreshes the output area with the new transaction list.
+     */
+    @FXML
+    private void handleLoad() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Load Finance Data");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV files", "*.csv"));
+        File file = chooser.showOpenDialog(outputArea.getScene().getWindow());
+
+        if (file != null) {
+            String path = file.getAbsolutePath();
+            String prefix = path
+                    .replaceAll("_categories\\.csv$", "")
+                    .replaceAll("_transactions\\.csv$", "")
+                    .replaceAll("_savings\\.csv$", "")
+                    .replaceAll("\\.csv$", "");
+
+            financeManager = FileHandler.loadFromCSV(prefix);
+            showInfo("Loaded", "Data loaded from:\n" + prefix + "_*.csv");
+            refreshAllTransactions();
+        }
+    }
+
     @FXML private void handleCleanSlate() { print("Clean Slate clicked (not yet implemented)"); }
     @FXML private void handleQuit() { Platform.exit(); }
 
