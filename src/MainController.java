@@ -296,10 +296,70 @@ public class MainController implements Initializable {
         captureAndPrint(() -> Analytics.printBudgetAlerts(financeManager));
     }
 
-    @FXML private void handleMonthlyAverage() { print("Monthly Average clicked"); }
-    @FXML private void handleTopExpenses() { print("Top 5 Expenses clicked"); }
-    @FXML private void handleSavingsProgress() { print("Savings Progress clicked"); }
-    @FXML private void handleHighSpendDays() { print("High Spend Days clicked"); }
+    /**
+     * Displays the average daily spending across all recorded transaction dates.
+     */
+    @FXML
+    private void handleMonthlyAverage() {
+        printHeader("Monthly Average");
+        captureAndPrint(() -> Analytics.printMonthlyAverage(financeManager));
+    }
+
+    /**
+     * Displays the top five expenses by amount.
+     */
+    @FXML
+    private void handleTopExpenses() {
+        printHeader("Top 5 Expenses");
+        captureAndPrint(() -> Analytics.printTopExpenses(financeManager));
+    }
+
+    /**
+     * Displays savings progress for each goal stored in the FinanceManager.
+     */
+    @FXML
+    private void handleSavingsProgress() {
+        printHeader("Savings Progress");
+        captureAndPrint(() -> Advanced.saving_progress(financeManager));
+    }
+
+    /**
+     * Displays the date with the highest total spending across all transactions.
+     */
+    @FXML
+    private void handleHighSpendDays() {
+        printHeader("High Spend Days");
+        captureAndPrint(() -> Advanced.printHighSpendDays(financeManager));
+    }
+
+    /**
+     * Searches all transactions belonging to the category typed in the search field.
+     * Shows an error popup if the field is empty.
+     */
+    @FXML
+    private void handleCategorySearch() {
+        String query = categorySearchField.getText().trim();
+
+        // Validate input show popup if the search field is empty
+        if (query.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Empty Search");
+            alert.setHeaderText(null);
+            alert.setContentText("Please enter a category name to search.");
+            alert.showAndWait();
+            return;
+        }
+        printHeader("Category Search: " + query);
+        captureAndPrint(() -> Advanced.categorySearch(query, financeManager));
+    }
+
+    /**
+     * Clears the output TextArea.
+     */
+    @FXML
+    private void handleClearOutput() {
+        outputArea.clear();
+    }
 
 
 
