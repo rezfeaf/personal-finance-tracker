@@ -242,7 +242,12 @@ public class MainController implements Initializable {
         Alert about = new Alert(Alert.AlertType.INFORMATION);
         about.setTitle("About");
         about.setHeaderText("Personal Finance Tracker");
-        about.setContentText("CPSC 233 W26 — Demo 3\n\n" + "Track your income, expenses, budgets, and savings goals.\n\n" + "Built with Java 25 + JavaFX.");
+        about.setContentText("""
+                CPSC 233 W26 — Demo 3
+                
+                Track your income, expenses, budgets, and savings goals.
+                
+                Built with Java 25 + JavaFX.""");
         about.showAndWait();
     }
 
@@ -250,10 +255,47 @@ public class MainController implements Initializable {
 
     // View Button Handlers
 
-    @FXML private void handleAllTransactions() { print("All Transactions clicked"); }
-    @FXML private void handleBudgetStatus() { print("Budget Status clicked"); }
-    @FXML private void handleCategoryBreakdown() { print("Category Breakdown clicked"); }
-    @FXML private void handleBudgetAlerts() { print("Budget Alerts clicked"); }
+    /**
+     * Displays all transactions in the output area.
+     */
+    @FXML
+    private void handleAllTransactions() {
+        printHeader("All Transactions");
+        // Show a message if no transactions have been recorded yet
+        if (financeManager.getTransactions().isEmpty()) {
+            print("No transactions recorded yet.");
+            return;
+        }
+        captureAndPrint(() -> financeManager.printAllTransactions());
+    }
+
+    /**
+     * Displays the budget status for all categories that have a budget set.
+     */
+    @FXML
+    private void handleBudgetStatus() {
+        printHeader("Budget Status");
+        captureAndPrint(() -> Analytics.printBudgetStatus(financeManager));
+    }
+
+    /**
+     * Displays each category as a percentage of total spending.
+     */
+    @FXML
+    private void handleCategoryBreakdown() {
+        printHeader("Category Breakdown");
+        captureAndPrint(() -> Analytics.printCategoryBreakdown(financeManager));
+    }
+
+    /**
+     * Displays all categories that are over their budget limit.
+     */
+    @FXML
+    private void handleBudgetAlerts() {
+        printHeader("Budget Alerts");
+        captureAndPrint(() -> Analytics.printBudgetAlerts(financeManager));
+    }
+
     @FXML private void handleMonthlyAverage() { print("Monthly Average clicked"); }
     @FXML private void handleTopExpenses() { print("Top 5 Expenses clicked"); }
     @FXML private void handleSavingsProgress() { print("Savings Progress clicked"); }
