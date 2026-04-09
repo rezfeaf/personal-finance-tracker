@@ -68,9 +68,14 @@ public class MainController implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        financeManager = new FinanceManager();
         print("Welcome to Personal Finance Tracker!");
         print("Use the buttons on the left to view reports.");
         print("Use ' +  Add Data…' to enter new transactions, categories, budgets, and goals.");
+        print("");
+
+        // Check for command-line startup argument (loads CSV automatically)
+        checkCommandLineArg();
     }
 
     /**
@@ -223,6 +228,10 @@ public class MainController implements Initializable {
         about.setContentText("CPSC 233 W26 — Demo 3\n\n" + "Track your income, expenses, budgets, and savings goals.\n\n" + "Built with Java 25 + JavaFX.");
         about.showAndWait();
     }
+
+
+
+    // View Button Handlers
 
     @FXML private void handleAllTransactions() { print("All Transactions clicked"); }
     @FXML private void handleBudgetStatus() { print("Budget Status clicked"); }
