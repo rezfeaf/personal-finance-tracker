@@ -185,6 +185,7 @@ public class MainController implements Initializable {
         File file = chooser.showOpenDialog(outputArea.getScene().getWindow());
 
         if (file != null) {
+            // Derive prefix by stripping known suffixes FileHandler appends
             String path = file.getAbsolutePath();
             String prefix = path
                     .replaceAll("_categories\\.csv$", "")
@@ -193,7 +194,14 @@ public class MainController implements Initializable {
                     .replaceAll("\\.csv$", "");
 
             financeManager = FileHandler.loadFromCSV(prefix);
-            showInfo("Loaded", "Data loaded from:\n" + prefix + "_*.csv");
+
+            // Confirm load was successful
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Loaded");
+            alert.setHeaderText(null);
+            alert.setContentText("Data loaded from:\n" + prefix + "_*.csv");
+            alert.showAndWait();
+
             refreshAllTransactions();
         }
     }
