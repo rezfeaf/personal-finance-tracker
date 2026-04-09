@@ -259,4 +259,34 @@ public class MainController implements Initializable {
     @FXML private void handleSavingsProgress() { print("Savings Progress clicked"); }
     @FXML private void handleHighSpendDays() { print("High Spend Days clicked"); }
 
+
+
+    // Output Capture Utility
+
+    /**
+     * Redirects System.out to the TextArea for the duration of the given Runnable, then restores the original stream.
+     * This lets the existing Analytics / Advanced / FinanceManager methods (which all print to System.out) display their output in the GUI without any changes to the backend code.
+     *
+     * @param action the backend call to run while output is captured
+     */
+    private void captureAndPrint(Runnable action) {
+        java.io.PrintStream original = System.out;
+        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(buffer));
+
+        try {
+            action.run();
+        } finally {
+            System.out.flush();
+            System.setOut(original);
+        }
+
+        String result = buffer.toString();
+        if (result.isBlank()) {
+            print("(no output)");
+        } else {
+            print(result.stripTrailing());
+        }
+    }
+
 }
