@@ -204,7 +204,13 @@ public class MainController implements Initializable {
         });
     }
 
-    @FXML private void handleQuit() { Platform.exit(); }
+    /**
+     * Quits the application cleanly.
+     */
+    @FXML
+    private void handleQuit() {
+        Platform.exit();
+    }
 
     @FXML
     private void handleAbout() {
