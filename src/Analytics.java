@@ -7,6 +7,10 @@ import java.util.HashSet;
  * Analytical reporting methods for the Personal Finance Tracker.
  * Rewritten to use FinanceManager instead of old static Data fields.
  *
+ * @author Lucas / Cemal
+ * @date March 2026
+ * @tutorial T10
+ *
  */
 public class Analytics {
 

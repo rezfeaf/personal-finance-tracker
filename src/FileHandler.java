@@ -2,6 +2,10 @@ import java.io.*;
 
 /**
  * Handles saving and loading finance data into CSV files.
+ *
+ * @author Cemal
+ * @date March 2026
+ * @tutorial T10
  */
 public class FileHandler {
 

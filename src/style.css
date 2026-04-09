@@ -1,0 +1,90 @@
+.menu-bar {
+    -fx-background-color: #2b2d42;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: #edf2f4;
+}
+
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: #ef233c;
+}
+
+.menu-bar .menu:hover .label,
+.menu-bar .menu:showing .label {
+    -fx-text-fill: #edf2f4;
+}
+
+.context-menu {
+    -fx-background-color: #2b2d42;
+    -fx-border-color: #ef233c;
+    -fx-border-width: 1px;
+}
+
+.menu-item .label {
+    -fx-text-fill: #edf2f4;
+}
+
+.menu-item:hover {
+    -fx-background-color: #ef233c;
+}
+
+.menu-item:hover .label {
+    -fx-text-fill: #edf2f4;
+}
+
+/* Side panel buttons */
+.side-button {
+    -fx-background-color: #3d3f57;
+    -fx-text-fill: #edf2f4;
+    -fx-cursor: hand;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.side-button:hover {
+    -fx-background-color: #4b4e6d;
+}
+
+.side-button:pressed {
+    -fx-background-color: #35374d;
+}
+
+/* Special red add-data button */
+.add-button {
+    -fx-background-color: #d90429;
+    -fx-text-fill: #edf2f4;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.add-button:hover {
+    -fx-background-color: #ef233c;
+}
+
+.add-button:pressed {
+    -fx-background-color: #b10321;
+}
+
+.clear-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8d99ae;
+    -fx-border-color: #8d99ae;
+    -fx-border-width: 0.5px;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #3d3f57;
+    -fx-text-fill: #edf2f4;
+    -fx-border-color: #edf2f4;
+}
+
+.clear-button:pressed {
+    -fx-background-color: #35374d;
+}
