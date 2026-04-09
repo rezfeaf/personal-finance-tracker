@@ -74,7 +74,7 @@ public class MainController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         financeManager = new FinanceManager();
-        print("Welcome to Personal Finance Tracker!");
+        print("Welcome to ALC Finance || A Personal Finance Tracker");
         print("Use the buttons on the left to view reports.");
         print("Use ' +  Add Data…' to enter new transactions, categories, budgets, and goals.");
         print("");
@@ -117,9 +117,9 @@ public class MainController implements Initializable {
      */
     private void printHeader(String title) {
         outputArea.clear();
-        print("══════════════════════════════════════");
+        print("--------------------------------------");
         print("  " + title);
-        print("══════════════════════════════════════");
+        print("--------------------------------------");
     }
 
     /**
@@ -248,11 +248,13 @@ public class MainController implements Initializable {
         about.setTitle("About");
         about.setHeaderText("Personal Finance Tracker");
         about.setContentText("""
-                CPSC 233 W26 — Demo 3
-                
+                CPSC 233 W26 Demo 3
+                ALC Finance
                 Track your income, expenses, budgets, and savings goals.
                 
-                Built with Java 25 + JavaFX.""");
+                Built with Java 25 + JavaFX.
+                
+                Made by: Lucas, Cemal & Abdul""");
         about.showAndWait();
     }
 
