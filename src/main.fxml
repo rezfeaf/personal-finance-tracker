@@ -159,7 +159,7 @@
             <Button fx:id="btnClear"
                     text="Clear Output"
                     onAction="#handleClearOutput"
-                    style="-fx-background-color: white; -fx-text-fill: #2b2d42; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-cursor: hand; -fx-background-radius: 4; -fx-border-radius: 4;"/>
+                    styleClass="clear-button"/>
         </VBox>
     </center>
 

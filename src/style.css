@@ -68,3 +68,23 @@
 .add-button:pressed {
     -fx-background-color: #b10321;
 }
+
+.clear-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8d99ae;
+    -fx-border-color: #8d99ae;
+    -fx-border-width: 0.5px;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #3d3f57;
+    -fx-text-fill: #edf2f4;
+    -fx-border-color: #edf2f4;
+}
+
+.clear-button:pressed {
+    -fx-background-color: #35374d;
+}
