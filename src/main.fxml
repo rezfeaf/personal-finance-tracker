@@ -1,31 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
 <!--
-
      main.fxml
      Primary window layout: MenuBar on top, VBox of buttons on left, TextArea output in centre.
 
      Author: Lucas Chow
      Date: April 2026
      Tutorial: T10
-
 -->
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="MainController"
-            prefWidth="900" prefHeight="600">
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: #edf2f4;"
+            stylesheets="@style.css">
 
-
-
-    <!-- TOP: Menu Bar -->
-
+    <!-- TOP: menu bar -->
     <top>
         <MenuBar>
             <menus>
-
                 <Menu text="File">
                     <items>
                         <MenuItem fx:id="menuSave" text="Save Data" onAction="#handleSave"/>
@@ -42,72 +38,114 @@
                         <MenuItem fx:id="menuAbout" text="About" onAction="#handleAbout"/>
                     </items>
                 </Menu>
-
             </menus>
         </MenuBar>
     </top>
 
-
-
-    <!-- LEFT: View Buttons -->
-
+    <!-- LEFT: side panel -->
     <left>
-        <VBox spacing="8" style="-fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 1 0 0;">
+        <VBox spacing="8"
+              style="-fx-background-color: #2b2d42; -fx-border-color: #ef233c; -fx-border-width: 0 2 0 0;">
             <padding>
                 <Insets top="12" right="10" bottom="12" left="10"/>
             </padding>
 
-            <!-- Section label -->
-            <Label text="VIEW / REPORTS" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #555555;"/>
+            <Label text="VIEW / REPORTS"
+                   style="-fx-font-weight: bold; -fx-font-size: 10px; -fx-text-fill: #8d99ae;"/>
 
-            <Button fx:id="btnAllTransactions" text="All Transactions" onAction="#handleAllTransactions" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnAllTransactions"
+                    text="All Transactions"
+                    onAction="#handleAllTransactions"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnBudgetStatus" text="Budget Status" onAction="#handleBudgetStatus" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnBudgetStatus"
+                    text="Budget Status"
+                    onAction="#handleBudgetStatus"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnCategoryBreakdown" text="Category Breakdown" onAction="#handleCategoryBreakdown" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnCategoryBreakdown"
+                    text="Category Breakdown"
+                    onAction="#handleCategoryBreakdown"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnBudgetAlerts" text="Budget Alerts" onAction="#handleBudgetAlerts" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnBudgetAlerts"
+                    text="Budget Alerts"
+                    onAction="#handleBudgetAlerts"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnMonthlyAverage" text="Monthly Average" onAction="#handleMonthlyAverage" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnMonthlyAverage"
+                    text="Monthly Average"
+                    onAction="#handleMonthlyAverage"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnTopExpenses" text="Top 5 Expenses" onAction="#handleTopExpenses" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnTopExpenses"
+                    text="Top 5 Expenses"
+                    onAction="#handleTopExpenses"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnSavingsProgress" text="Savings Progress" onAction="#handleSavingsProgress" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnSavingsProgress"
+                    text="Savings Progress"
+                    onAction="#handleSavingsProgress"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Button fx:id="btnHighSpendDays" text="High Spend Days" onAction="#handleHighSpendDays" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Button fx:id="btnHighSpendDays"
+                    text="High Spend Days"
+                    onAction="#handleHighSpendDays"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
-            <Separator/>
+            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.4;"/>
 
-            <!-- Category search -->
-            <Label text="Category Search" style="-fx-font-size: 11px;"/>
-            <TextField fx:id="categorySearchField" promptText="Category name"/>
-            <Button fx:id="btnCategorySearch" text="Search" onAction="#handleCategorySearch" maxWidth="Infinity" style="-fx-cursor: hand;"/>
+            <Label text="Category Search"
+                   style="-fx-font-size: 11px; -fx-text-fill: #8d99ae;"/>
 
-            <Separator/>
+            <TextField fx:id="categorySearchField"
+                       promptText="Category name"
+                       style="-fx-background-color: #edf2f4; -fx-text-fill: #2b2d42; -fx-prompt-text-fill: #8d99ae; -fx-background-radius: 4;"/>
 
-            <!-- Add data launcher -->
-            <Button fx:id="btnAddData" text=" + Add Data…" onAction="#handleOpenAddData" maxWidth="Infinity" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;"/>
+            <Button fx:id="btnCategorySearch"
+                    text="Search"
+                    onAction="#handleCategorySearch"
+                    maxWidth="Infinity"
+                    styleClass="side-button"/>
 
+            <Separator style="-fx-background-color: #8d99ae; -fx-opacity: 0.4;"/>
+
+            <Button fx:id="btnAddData"
+                    text="+ Add Data..."
+                    onAction="#handleOpenAddData"
+                    maxWidth="Infinity"
+                    styleClass="add-button"/>
         </VBox>
     </left>
 
-
-
-    <!-- CENTRE: Output Area -->
-
+    <!-- CENTRE: output area -->
     <center>
-        <VBox spacing="6">
-
+        <VBox spacing="6" style="-fx-background-color: #edf2f4;">
             <padding>
                 <Insets top="10" right="12" bottom="10" left="12"/>
             </padding>
 
-            <Label text="Output" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+            <Label text="Output"
+                   style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #2b2d42;"/>
 
-            <TextArea fx:id="outputArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+            <TextArea fx:id="outputArea"
+                      editable="false"
+                      wrapText="true"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px; -fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4; -fx-text-fill: #2b2d42;"/>
 
-            <Button fx:id="btnClear" text="Clear Output" onAction="#handleClearOutput" style="-fx-cursor: hand;"/>
-
+            <Button fx:id="btnClear"
+                    text="Clear Output"
+                    onAction="#handleClearOutput"
+                    style="-fx-background-color: white; -fx-text-fill: #2b2d42; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-cursor: hand; -fx-background-radius: 4; -fx-border-radius: 4;"/>
         </VBox>
     </center>
 
