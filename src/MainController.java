@@ -14,7 +14,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextArea;
+import javafx.stage.FileChooser;
 
+import java.io.File;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -137,7 +139,30 @@ public class MainController implements Initializable {
         }
     }
 
-    @FXML private void handleSave() { print("Save clicked (not yet implemented)"); }
+
+
+    // Menu Bar Handlers
+
+    /**
+     * Opens a file-chooser dialog so the user can pick a CSV prefix to save to.
+     * Delegates actual writing to FileHandler (Person 3 wires this).
+     */
+    @FXML
+    private void handleSave() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Save Finance Data");
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("CSV prefix (pick any location)", "*.*"));
+        File file = chooser.showSaveDialog(outputArea.getScene().getWindow());
+
+        if (file != null) {
+            String prefix = file.getAbsolutePath().replaceAll("\\.[^.]+$", "");
+            FileHandler.saveToCSV(financeManager, prefix);
+            showInfo("Saved", "Data saved to:\n" + prefix + "_*.csv");
+            print("Data saved to: " + prefix + "_*.csv");
+        }
+    }
+
     @FXML private void handleLoad() { print("Load clicked (not yet implemented)"); }
     @FXML private void handleCleanSlate() { print("Clean Slate clicked (not yet implemented)"); }
     @FXML private void handleQuit() { Platform.exit(); }
