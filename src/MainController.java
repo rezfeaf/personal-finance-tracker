@@ -147,19 +147,28 @@ public class MainController implements Initializable {
 
     /**
      * Opens a file-chooser dialog so the user can pick a CSV prefix to save to.
-     * Delegates actual writing to FileHandler (Person 3 wires this).
+     * Delegates actual writing to FileHandler.
      */
     @FXML
     private void handleSave() {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Save Finance Data");
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV prefix (pick any location)", "*.*"));
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("CSV prefix (pick any location)", "*.*"));
         File file = chooser.showSaveDialog(outputArea.getScene().getWindow());
 
         if (file != null) {
+            // Strip extension — FileHandler adds its own suffixes
             String prefix = file.getAbsolutePath().replaceAll("\\.[^.]+$", "");
             FileHandler.saveToCSV(financeManager, prefix);
-            showInfo("Saved", "Data saved to:\n" + prefix + "_*.csv");
+
+            // Confirm save was successful
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Saved");
+            alert.setHeaderText(null);
+            alert.setContentText("Data saved to:\n" + prefix + "_*.csv");
+            alert.showAndWait();
+
             print("Data saved to: " + prefix + "_*.csv");
         }
     }
