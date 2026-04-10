@@ -103,4 +103,44 @@ public class AddDataController implements Initializable {
         categoryNameField.clear();
         mainController.refreshAllTransactions();
     }
+    /**
+     * Handles the Add Transaction submit button.
+     * Validates all fields then calls FinanceManager.
+     */
+    @FXML
+    private void handleAddTransaction() {
+        String amountText = transactionAmountField.getText().trim();
+        String category = transactionCategoryField.getText().trim();
+        String date = transactionDateField.getText().trim();
+        String description = transactionDescField.getText().trim();
+        String type = transactionTypeBox.getValue();
+
+        if (amountText.isEmpty() || category.isEmpty() || date.isEmpty() || description.isEmpty()) {
+            showError("All fields must be filled in.");
+            return;
+        }
+
+        double amount;
+        try {
+            amount = Double.parseDouble(amountText);
+        } catch (NumberFormatException e) {
+            showError("Amount must be a valid number.");
+            return;
+        }
+
+        String[] dateParts = date.split("-");
+        if (dateParts.length != 3 || dateParts[0].length() != 4) {
+            showError("Date must be in YYYY-MM-DD format.");
+            return;
+        }
+
+        financeManager.addTransaction(amount, category, date, description, TransactionType.valueOf(type));
+        showSuccess("Transaction added successfully.");
+        transactionAmountField.clear();
+        transactionCategoryField.clear();
+        transactionDateField.clear();
+        transactionDescField.clear();
+        transactionTypeBox.setValue("EXPENSE");
+        mainController.refreshAllTransactions();
+    }
 }
