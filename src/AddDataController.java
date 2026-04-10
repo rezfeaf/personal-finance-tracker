@@ -169,4 +169,19 @@ public class AddDataController implements Initializable {
         goalAmountField.clear();
 
     }
+    /**
+     * Handles the Monthly Forecast button.
+     * Runs the forecast and shows the result in a popup.
+     */
+    @FXML
+    private void handleMonthlyForecast() {
+        double forecast = Advanced.printMonthlyForecast(financeManager);
+        if (forecast == 0.0) {
+            showError("No transactions found to forecast from.");
+            return;
+        }
+
+        showSuccess("Estimated monthly spending: $" + String.format("%.2f", forecast));
+        mainController.refreshAllTransactions();
+    }
 }
