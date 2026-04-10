@@ -1,18 +1,65 @@
 /**
- *
- * ----TEMP----
- *
- *
- *
  * AddDataController.java
- * Temporary stub so MainController compiles while Person 2 builds the real version.
+ * Controller for the second window. Handles all add-data forms and validation.
  *
- * @author ------
+ * @author Abdulrehman
  * @date April 2026
  * @tutorial T10
  */
 
-public class AddDataController {
-    public void setFinanceManager(FinanceManager fm) {}
-    public void setMainController(MainController mc) {}
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class AddDataController implements Initializable {
+
+    // Add Category fields
+    @FXML private TextField categoryNameField;
+
+    // Add Transaction fields
+    @FXML private TextField transactionAmountField;
+    @FXML private TextField transactionCategoryField;
+    @FXML private TextField transactionDateField;
+    @FXML private TextField transactionDescField;
+    @FXML private ComboBox<String> transactionTypeBox;
+
+    // Set Budget fields
+    @FXML private TextField budgetCategoryField;
+    @FXML private TextField budgetLimitField;
+
+    // Add Savings Goal fields
+    @FXML private TextField goalNameField;
+    @FXML private TextField goalAmountField;
+
+    // Shared references
+    private FinanceManager financeManager;
+    private MainController mainController;
+
+    /**
+     * Called automatically by JavaFX after FXML injection.
+     * Populates the transaction type dropdown.
+     */
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        transactionTypeBox.getItems().addAll("INCOME", "EXPENSE");
+        transactionTypeBox.setValue("EXPENSE");
+    }
+
+    /**
+     * Sets the shared FinanceManager instance from the main controller.
+     * @param fm the FinanceManager to use
+     */
+    public void setFinanceManager(FinanceManager fm) {
+        this.financeManager = fm;
+    }
+
+    /**
+     * Sets the reference to the main controller so we can refresh its output.
+     * @param mc the MainController instance
+     */
+    public void setMainController(MainController mc) {
+        this.mainController = mc;
+    }
 }
