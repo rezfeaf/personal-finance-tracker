@@ -143,4 +143,30 @@ public class AddDataController implements Initializable {
         transactionTypeBox.setValue("EXPENSE");
         mainController.refreshAllTransactions();
     }
+    /**
+     * Handles the Add Savings Goal submit button.
+     * Validates fields then calls FinanceManager.
+     */
+    @FXML
+    private void handleAddGoal() {
+       String name=goalNameField.getText().trim();
+       String amountText=goalAmountField.getText().trim();
+       if (name.isEmpty() || amountText.isEmpty()){
+           showError("All fields must be filled in.");
+           return;
+       }
+       double target;
+       try{
+           target=Double.parseDouble(amountText);
+
+       }catch (NumberFormatException e) {
+           showError("Target amount must be a valid number.");
+           return;
+       }
+        financeManager.addSavingsGoal(name,target);
+       showSuccess("Savings goal '" + name + "' added.");
+        goalNameField.clear();
+        goalAmountField.clear();
+
+    }
 }
