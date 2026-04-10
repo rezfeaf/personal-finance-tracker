@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+     addData.fxml
+     Second window layout: TabPane with four tabs for adding data.
+
+     Author: Abdulrehman
+     Date: April 2026
+     Tutorial: T10
+-->
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="AddDataController"
+      prefWidth="520" prefHeight="480"
+      spacing="0"
+      style="-fx-background-color: #edf2f4;"
+      stylesheets="@style.css">
+
+
+    <Label text="Add Data"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2b2d42; -fx-padding: 14 16 8 16;"/>
+
+
+    <TabPane fx:id="tabPane"
+             tabClosingPolicy="UNAVAILABLE"
+             VBox.vgrow="ALWAYS"
+             style="-fx-background-color: #edf2f4;">
+
+
+        <Tab text="Add Category">
+            <VBox spacing="12" style="-fx-background-color: #edf2f4;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Category Name"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="categoryNameField"
+                           promptText="e.g. Food"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="btnAddCategory"
+                        text="Add Category"
+                        onAction="#handleAddCategory"
+                        styleClass="add-button"
+                        maxWidth="Infinity"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text="Add Transaction">
+            <VBox spacing="12" style="-fx-background-color: #edf2f4;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Amount ($)"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="transactionAmountField"
+                           promptText="e.g. 45.00"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Category"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="transactionCategoryField"
+                           promptText="e.g. Food"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Date (YYYY-MM-DD)"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="transactionDateField"
+                           promptText="e.g. 2026-04-08"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Description"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="transactionDescField"
+                           promptText="e.g. Grocery run"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Type"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <ComboBox fx:id="transactionTypeBox"
+                          maxWidth="Infinity"
+                          style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="btnAddTransaction"
+                        text="Add Transaction"
+                        onAction="#handleAddTransaction"
+                        styleClass="add-button"
+                        maxWidth="Infinity"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text="Set Budget">
+            <VBox spacing="12" style="-fx-background-color: #edf2f4;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Category Name"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="budgetCategoryField"
+                           promptText="e.g. Food"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Budget Limit ($)"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="budgetLimitField"
+                           promptText="e.g. 500.00"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="btnSetBudget"
+                        text="Set Budget"
+                        onAction="#handleSetBudget"
+                        styleClass="add-button"
+                        maxWidth="Infinity"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text="Savings Goal">
+            <VBox spacing="12" style="-fx-background-color: #edf2f4;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Goal Name"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="goalNameField"
+                           promptText="e.g. Vacation"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Target Amount ($)"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+                <TextField fx:id="goalAmountField"
+                           promptText="e.g. 1000.00"
+                           style="-fx-background-color: white; -fx-border-color: #8d99ae; -fx-border-width: 0.5px; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="btnAddGoal"
+                        text="Add Savings Goal"
+                        onAction="#handleAddGoal"
+                        styleClass="add-button"
+                        maxWidth="Infinity"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text="Forecast">
+            <VBox spacing="12" style="-fx-background-color: #edf2f4;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Click the button to see a forecast of your monthly spending based on your current transactions."
+                       wrapText="true"
+                       style="-fx-text-fill: #2b2d42; -fx-font-size: 12px;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="btnForecast"
+                        text="Run Monthly Forecast"
+                        onAction="#handleMonthlyForecast"
+                        styleClass="add-button"
+                        maxWidth="Infinity"/>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>
