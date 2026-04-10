@@ -85,4 +85,22 @@ public class AddDataController implements Initializable {
         alert.setContentText(message);
         alert.showAndWait();
     }
+    /**
+     * Handles the Add Category submit button.
+     * Validates the field is not empty then calls FinanceManager.
+     */
+    @FXML
+    private void handleAddCategory() {
+        String name = categoryNameField.getText().trim();
+
+        if (name.isEmpty()) {
+            showError("Category name cannot be empty.");
+            return;
+        }
+
+        financeManager.addCategory(name);
+        showSuccess("Category " + name + " added.");
+        categoryNameField.clear();
+        mainController.refreshAllTransactions();
+    }
 }
