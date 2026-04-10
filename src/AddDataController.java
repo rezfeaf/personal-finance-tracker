@@ -184,4 +184,31 @@ public class AddDataController implements Initializable {
         showSuccess("Estimated monthly spending: $" + String.format("%.2f", forecast));
         mainController.refreshAllTransactions();
     }
+    /**
+     * Handles the Set Budget submit button.
+     * Validates fields then calls FinanceManager.
+     */
+    @FXML
+    private void handleSetBudget() {
+        String category = budgetCategoryField.getText().trim();
+        String limitText = budgetLimitField.getText().trim();
+
+        if (category.isEmpty() || limitText.isEmpty()) {
+            showError("All fields must be filled in.");
+            return;
+        }
+
+        double limit;
+        try {
+            limit = Double.parseDouble(limitText);
+        } catch (NumberFormatException e) {
+            showError("Budget limit must be a valid number.");
+            return;
+        }
+
+        financeManager.setMonthlyBudget(category, limit);
+        showSuccess("Budget set for '" + category + "'.");
+        budgetCategoryField.clear();
+        budgetLimitField.clear();
+    }
 }
