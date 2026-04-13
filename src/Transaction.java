@@ -98,7 +98,8 @@ public class Transaction implements Reportable, Comparable<Transaction> {
      */
     @Override
     public String getSummary() {
-        return "ID: " + id + " | " + date + " | " + category + " | $" + String.format("%.2f", amount) + " | " + description;
+        String sign = (type == TransactionType.INCOME) ? "+" : "-";
+        return "ID: " + id + " | " + date + " | " + category + " | " + sign + "$" + String.format("%.2f", amount) + " | " + description;
     }
 
     /**
