@@ -146,9 +146,12 @@ public class FinanceManager {
 
         Transaction transaction = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
         transactions.add(transaction);
-        category.addSpending(amount);
-        System.out.println("Success: Transaction ID " + nextTransactionID + " added to " + categoryName + ".");
-
+        if (type == TransactionType.INCOME) {
+            currentSavings+= amount;
+        } else {
+            category.addSpending(amount);
+            currentSavings -=amount;
+        }
         nextTransactionID++;
 
     }
