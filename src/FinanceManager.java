@@ -28,11 +28,18 @@ public class FinanceManager {
         nextTransactionID = 1;
     }
 
+
+    /** Returns the list of all transactions. */
     public ArrayList<Transaction> getTransactions() { return transactions; }
+    /** Returns the list of all categories. */
     public ArrayList<Category> getCategories() { return categories; }
+    /** Returns the list of all savings goals. */
     public ArrayList<SavingsGoal> getSavingsGoals() { return savingsGoals; }
+    /** Returns the current savings amount. */
     public double getCurrentSavings() { return currentSavings; }
+    /** Sets the current savings amount. @param amount the new value */
     public void setCurrentSavings(double amount) { currentSavings = amount; }
+    /** Returns the next available transaction ID. */
     public int getNextTransactionID() { return nextTransactionID; }
 
     public void setNextTransactionID(int id) {
@@ -61,8 +68,12 @@ public class FinanceManager {
         Transaction transaction = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
         transactions.add(transaction);
         category.addSpending(amount);
+        if (type == TransactionType.INCOME) {
+            addToSavings(amount);
+        }
         nextTransactionID++;
     }
+
 
     public void setMonthlyBudget(String categoryName, double limit) {
         Category category = getCategoryByName(categoryName);
@@ -71,6 +82,23 @@ public class FinanceManager {
 
     public void addSavingsGoal(String name, double target) {
         savingsGoals.add(new SavingsGoal(name, target));
+    }
+
+    /**
+     * Prints all transactions sorted by amount descending.
+     * Uses Transaction.compareTo which sorts by amount descending.
+     */
+    public void printAllTransactions() {
+        if (transactions.isEmpty()) {
+            System.out.println("No transactions found.");
+            return;
+        }
+        ArrayList<Transaction> sorted = new ArrayList<>(transactions);
+        Collections.sort(sorted);
+        System.out.println("--- All Transactions ---");
+        for (Transaction t : sorted) {
+            System.out.println(t.getSummary());
+        }
     }
 
     /**
