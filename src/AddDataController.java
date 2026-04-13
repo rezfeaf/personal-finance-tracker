@@ -151,6 +151,11 @@ public class AddDataController implements Initializable {
             return;
         }
 
+        if (financeManager.getCategoryByName(category) == null) {
+            showError("Category '" + category + "' does not exist. Please add it first.");
+            return;
+        }
+
         financeManager.addTransaction(amount, category, date, description, TransactionType.valueOf(type));
         showSuccess("Transaction added successfully.");
         transactionAmountField.clear();
