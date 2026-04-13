@@ -18,10 +18,14 @@ public class MainApp extends Application {
     private static List<String> appParameters;
     private static FinanceManager startupData;
 
+    /**
+     * Entry point for the JavaFX life cycle.
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         appParameters = getParameters().getRaw();
 
+        // Functional logic to handle auto-loading data files on launch
         if (!appParameters.isEmpty()) {
             startupData = FileHandler.loadFromCSV(appParameters.get(0));
         } else {
@@ -33,22 +37,30 @@ public class MainApp extends Application {
 
         primaryStage.setTitle("Personal Finance Tracker");
         primaryStage.setScene(new Scene(root, 900, 600));
-
-        //Set minimum dimensions to prevent UI breakage
         primaryStage.setMinWidth(800);
         primaryStage.setMinHeight(600);
 
         primaryStage.show();
     }
 
+    /**
+     * Returns the finance manager initialized at startup.
+     */
     public static FinanceManager getStartupData() {
         return startupData;
     }
 
+    /**
+     * Returns the list of raw command-line arguments.
+     */
     public static List<String> getAppParameters() {
         return appParameters;
     }
 
+    /**
+     * Main method supporting command-line arguments.
+     * Usage: java MainApp [filename_prefix]
+     */
     public static void main(String[] args) {
         launch(args);
     }
