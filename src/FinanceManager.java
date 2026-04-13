@@ -35,31 +35,19 @@ public class FinanceManager {
     public void setCurrentSavings(double amount) { currentSavings = amount; }
     public int getNextTransactionID() { return nextTransactionID; }
 
-    /**
-     * Added setter to allow FileHandler to sync the ID counter after loading data.
-     */
     public void setNextTransactionID(int id) {
         this.nextTransactionID = id;
     }
 
-    /**
-     * Created this method to ensure currentSavings updates correctly when new funds are added.
-     */
     public void addToSavings(double amount) {
         this.currentSavings += amount;
     }
 
-    /**
-     * Adds a new expense category if it does not already exist.
-     */
     public void addCategory(String name) {
         if (getCategoryByName(name) != null) return;
         categories.add(new Category(name));
     }
 
-    /**
-     * Finds and returns a category by name case insensitive.
-     */
     public Category getCategoryByName(String name) {
         for (Category category : categories) {
             if (category.getName().equalsIgnoreCase(name)) return category;
@@ -67,9 +55,6 @@ public class FinanceManager {
         return null;
     }
 
-    /**
-     * Adds a new transaction and updates the category spending total.
-     */
     public void addTransaction(double amount, String categoryName, String date, String description, TransactionType type) {
         Category category = getCategoryByName(categoryName);
         if (category == null) return;
@@ -79,17 +64,11 @@ public class FinanceManager {
         nextTransactionID++;
     }
 
-    /**
-     * Sets or updates the monthly budget limit for a category.
-     */
     public void setMonthlyBudget(String categoryName, double limit) {
         Category category = getCategoryByName(categoryName);
         if (category != null) category.setBudgetLimit(limit);
     }
 
-    /**
-     * Adds a new savings goal.
-     */
     public void addSavingsGoal(String name, double target) {
         savingsGoals.add(new SavingsGoal(name, target));
     }
@@ -106,9 +85,6 @@ public class FinanceManager {
         nextTransactionID = 1;
     }
 
-    /**
-     * Returns a string representation of the FinanceManager state.
-     */
     @Override
     public String toString() {
         return "Transactions: " + transactions.size() + " | Savings: $" + currentSavings;
