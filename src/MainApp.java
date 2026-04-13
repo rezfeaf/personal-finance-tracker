@@ -22,10 +22,8 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         appParameters = getParameters().getRaw();
 
-        // Load data if a filename prefix is provided in the command line
         if (!appParameters.isEmpty()) {
-            String prefix = appParameters.get(0);
-            startupData = FileHandler.loadFromCSV(prefix);
+            startupData = FileHandler.loadFromCSV(appParameters.get(0));
         } else {
             startupData = new FinanceManager();
         }
@@ -35,12 +33,14 @@ public class MainApp extends Application {
 
         primaryStage.setTitle("Personal Finance Tracker");
         primaryStage.setScene(new Scene(root, 900, 600));
+
+        //Set minimum dimensions to prevent UI breakage
+        primaryStage.setMinWidth(800);
+        primaryStage.setMinHeight(600);
+
         primaryStage.show();
     }
 
-    /**
-     * Provides the controller access to the data loaded at startup.
-     */
     public static FinanceManager getStartupData() {
         return startupData;
     }
