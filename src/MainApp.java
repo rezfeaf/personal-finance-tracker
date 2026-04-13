@@ -22,7 +22,7 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         appParameters = getParameters().getRaw();
 
-        //If an arg exists, load the CSV files immediately
+        //  If an arg exists, load the CSV files immediately
         if (!appParameters.isEmpty()) {
             String prefix = appParameters.get(0);
             startupData = FileHandler.loadFromCSV(prefix);
