@@ -84,9 +84,11 @@ public class FinanceManager {
         if (category == null) return;
         Transaction transaction = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
         transactions.add(transaction);
-        category.addSpending(amount);
         if (type == TransactionType.INCOME) {
-            addToSavings(amount);
+            currentSavings+= amount;
+        } else {
+            category.addSpending(amount);
+            currentSavings -=amount;
         }
         nextTransactionID++;
     }
