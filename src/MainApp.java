@@ -1,7 +1,7 @@
 /**
  * MainApp.java
  * JavaFX application entry point for the Personal Finance Tracker.
- * * @author Lucas Chow
+ * @author Lucas Chow
  * @date April 2026
  * @tutorial T10
  */
@@ -16,7 +16,6 @@ import java.util.List;
 public class MainApp extends Application {
 
     private static List<String> appParameters;
-    private static FinanceManager startupData;
 
     /**
      * Entry point for the JavaFX life cycle.
@@ -25,12 +24,6 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         appParameters = getParameters().getRaw();
 
-        // Functional logic to handle auto-loading data files on launch
-        if (!appParameters.isEmpty()) {
-            startupData = FileHandler.loadFromCSV(appParameters.get(0));
-        } else {
-            startupData = new FinanceManager();
-        }
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("main.fxml"));
         Parent root = loader.load();
@@ -43,12 +36,6 @@ public class MainApp extends Application {
         primaryStage.show();
     }
 
-    /**
-     * Returns the finance manager initialized at startup.
-     */
-    public static FinanceManager getStartupData() {
-        return startupData;
-    }
 
     /**
      * Returns the list of raw command-line arguments.
