@@ -12,19 +12,14 @@ import java.util.Collections;
 
 public class FinanceManager {
 
-    // Final constant for monthly forecast calculation used 30 just as a standard estamate
     public static final int FORECAST_DAYS = 30;
 
-    // Private fields - all data stored in ArrayLists of proper objects
     private ArrayList<Transaction> transactions;
     private ArrayList<Category> categories;
     private ArrayList<SavingsGoal> savingsGoals;
     private double currentSavings;
     private int nextTransactionID;
 
-    /**
-     * Constructor to initializes all empty lists and default values
-     */
     public FinanceManager() {
         transactions = new ArrayList<>();
         categories = new ArrayList<>();
@@ -33,44 +28,26 @@ public class FinanceManager {
         nextTransactionID = 1;
     }
 
-    // -----
-    // ACCESS TO A CLASS PRIVATE FIELDS (getters and setters)
-    // -----
-
-    public ArrayList<Transaction> getTransactions() {
-        return transactions;
-    }
-
-    public ArrayList<Category> getCategories() {
-        return categories;
-    }
-
-    public ArrayList<SavingsGoal> getSavingsGoals() {
-        return savingsGoals;
-    }
-
-    public double getCurrentSavings() {
-        return currentSavings;
-    }
-
-    public void setCurrentSavings(double amount) {
-        currentSavings = amount;
-    }
-
-    public int getNextTransactionID() {
-        return nextTransactionID;
-    }
+    public ArrayList<Transaction> getTransactions() { return transactions; }
+    public ArrayList<Category> getCategories() { return categories; }
+    public ArrayList<SavingsGoal> getSavingsGoals() { return savingsGoals; }
+    public double getCurrentSavings() { return currentSavings; }
+    public void setCurrentSavings(double amount) { currentSavings = amount; }
+    public int getNextTransactionID() { return nextTransactionID; }
 
     /**
-     *Added setter to allow FileHandler to sync the ID counter after loading data.
+     * BUG FIX: Added setter to allow FileHandler to sync the ID counter after loading data.
      */
     public void setNextTransactionID(int id) {
         this.nextTransactionID = id;
     }
 
-    // -----
-    // CATEGORY METHODS
-    // -----
+    /**
+     *Created this method to ensure currentSavings updates correctly when new funds are added.
+     */
+    public void addToSavings(double amount) {
+        this.currentSavings += amount;
+    }
 
     public void addCategory(String name) {
         if (getCategoryByName(name) != null) return;
@@ -84,14 +61,9 @@ public class FinanceManager {
         return null;
     }
 
-    // -----
-    // TRANSACTION METHODS
-    // -----
-
     public void addTransaction(double amount, String categoryName, String date, String description, TransactionType type) {
         Category category = getCategoryByName(categoryName);
         if (category == null) return;
-
         Transaction transaction = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
         transactions.add(transaction);
         category.addSpending(amount);
