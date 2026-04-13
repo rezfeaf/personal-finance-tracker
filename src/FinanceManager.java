@@ -29,32 +29,41 @@ public class FinanceManager {
     }
 
 
-    /** Returns the list of all transactions. */
+    /** Returns the list of all transactions */
     public ArrayList<Transaction> getTransactions() { return transactions; }
-    /** Returns the list of all categories. */
+
+    /** Returns the list of all categories */
     public ArrayList<Category> getCategories() { return categories; }
-    /** Returns the list of all savings goals. */
+
+    /** Returns the list of all savings goals */
     public ArrayList<SavingsGoal> getSavingsGoals() { return savingsGoals; }
-    /** Returns the current savings amount. */
+
+    /** Returns the current savings amount */
     public double getCurrentSavings() { return currentSavings; }
-    /** Sets the current savings amount. @param amount the new value */
+
+    /** Sets the current savings amount @param amount the new value */
     public void setCurrentSavings(double amount) { currentSavings = amount; }
-    /** Returns the next available transaction ID. */
+
+    /** Returns the next available transaction ID */
     public int getNextTransactionID() { return nextTransactionID; }
 
+    /** Sets the next transaction ID, used after loading from CSV @param id the ID to set */
     public void setNextTransactionID(int id) {
         this.nextTransactionID = id;
     }
 
+    /** Adds the given amount to currentSavings @param amount the amount to add */
     public void addToSavings(double amount) {
         this.currentSavings += amount;
     }
 
+    /** Adds a new category if it does not already exist @param name the category name */
     public void addCategory(String name) {
         if (getCategoryByName(name) != null) return;
         categories.add(new Category(name));
     }
 
+    /** Finds a category by name caseinsensitive Returns null if not found @param name the name */
     public Category getCategoryByName(String name) {
         for (Category category : categories) {
             if (category.getName().equalsIgnoreCase(name)) return category;
@@ -62,6 +71,14 @@ public class FinanceManager {
         return null;
     }
 
+    /**
+     * Adds a transaction and updates category spending increments savings for INCOME type
+     * @param amount transaction amount
+     * @param categoryName category this belongs to
+     * @param date date as YYYY-MM-DD
+     * @param description short description
+     * @param type INCOME or EXPENSE
+     */
     public void addTransaction(double amount, String categoryName, String date, String description, TransactionType type) {
         Category category = getCategoryByName(categoryName);
         if (category == null) return;
@@ -74,12 +91,13 @@ public class FinanceManager {
         nextTransactionID++;
     }
 
-
+    /** Sets the monthly budget limit for a category @param categoryName target @param limit the limit */
     public void setMonthlyBudget(String categoryName, double limit) {
         Category category = getCategoryByName(categoryName);
         if (category != null) category.setBudgetLimit(limit);
     }
 
+    /** Adds a new savings goal @param name goal name @param target target amount */
     public void addSavingsGoal(String name, double target) {
         savingsGoals.add(new SavingsGoal(name, target));
     }
