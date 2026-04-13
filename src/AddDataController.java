@@ -16,22 +16,32 @@ import java.util.ResourceBundle;
 public class AddDataController implements Initializable {
 
     // Add Category fields
-    @FXML private TextField categoryNameField;
+    @FXML
+    private TextField categoryNameField;
 
     // Add Transaction fields
-    @FXML private TextField transactionAmountField;
-    @FXML private TextField transactionCategoryField;
-    @FXML private TextField transactionDateField;
-    @FXML private TextField transactionDescField;
-    @FXML private ComboBox<String> transactionTypeBox;
+    @FXML
+    private TextField transactionAmountField;
+    @FXML
+    private TextField transactionCategoryField;
+    @FXML
+    private TextField transactionDateField;
+    @FXML
+    private TextField transactionDescField;
+    @FXML
+    private ComboBox<String> transactionTypeBox;
 
     // Set Budget fields
-    @FXML private TextField budgetCategoryField;
-    @FXML private TextField budgetLimitField;
+    @FXML
+    private TextField budgetCategoryField;
+    @FXML
+    private TextField budgetLimitField;
 
     // Add Savings Goal fields
-    @FXML private TextField goalNameField;
-    @FXML private TextField goalAmountField;
+    @FXML
+    private TextField goalNameField;
+    @FXML
+    private TextField goalAmountField;
 
     // Shared references
     private FinanceManager financeManager;
@@ -49,6 +59,7 @@ public class AddDataController implements Initializable {
 
     /**
      * Sets the shared FinanceManager instance from the main controller.
+     *
      * @param fm the FinanceManager to use
      */
     public void setFinanceManager(FinanceManager fm) {
@@ -57,13 +68,16 @@ public class AddDataController implements Initializable {
 
     /**
      * Sets the reference to the main controller so we can refresh its output.
+     *
      * @param mc the MainController instance
      */
     public void setMainController(MainController mc) {
         this.mainController = mc;
     }
+
     /**
      * Shows an error popup with the given message.
+     *
      * @param message the error message to display
      */
     private void showError(String message) {
@@ -76,6 +90,7 @@ public class AddDataController implements Initializable {
 
     /**
      * Shows a success popup with the given message.
+     *
      * @param message the success message to display
      */
     private void showSuccess(String message) {
@@ -85,6 +100,7 @@ public class AddDataController implements Initializable {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
     /**
      * Handles the Add Category submit button.
      * Validates the field is not empty then calls FinanceManager.
@@ -103,6 +119,7 @@ public class AddDataController implements Initializable {
         categoryNameField.clear();
         mainController.refreshAllTransactions();
     }
+
     /**
      * Handles the Add Transaction submit button.
      * Validates all fields then calls FinanceManager.
@@ -143,28 +160,29 @@ public class AddDataController implements Initializable {
         transactionTypeBox.setValue("EXPENSE");
         mainController.refreshAllTransactions();
     }
+
     /**
      * Handles the Add Savings Goal submit button.
      * Validates fields then calls FinanceManager.
      */
     @FXML
     private void handleAddGoal() {
-       String name=goalNameField.getText().trim();
-       String amountText=goalAmountField.getText().trim();
-       if (name.isEmpty() || amountText.isEmpty()){
-           showError("All fields must be filled in.");
-           return;
-       }
-       double target;
-       try{
-           target=Double.parseDouble(amountText);
+        String name = goalNameField.getText().trim();
+        String amountText = goalAmountField.getText().trim();
+        if (name.isEmpty() || amountText.isEmpty()) {
+            showError("All fields must be filled in.");
+            return;
+        }
+        double target;
+        try {
+            target = Double.parseDouble(amountText);
 
-       }catch (NumberFormatException e) {
-           showError("Target amount must be a valid number.");
-           return;
-       }
-        financeManager.addSavingsGoal(name,target);
-       showSuccess("Savings goal '" + name + "' added.");
+        } catch (NumberFormatException e) {
+            showError("Target amount must be a valid number.");
+            return;
+        }
+        financeManager.addSavingsGoal(name, target);
+        showSuccess("Savings goal '" + name + "' added.");
         goalNameField.clear();
         goalAmountField.clear();
 
@@ -203,6 +221,11 @@ public class AddDataController implements Initializable {
             limit = Double.parseDouble(limitText);
         } catch (NumberFormatException e) {
             showError("Budget limit must be a valid number.");
+            return;
+        }
+
+        if (financeManager.getCategoryByName(category) == null) {
+            showError("Category '" + category + "' does not exist.");
             return;
         }
 
