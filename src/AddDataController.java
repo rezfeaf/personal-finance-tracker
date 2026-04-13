@@ -56,6 +56,26 @@ public class AddDataController implements Initializable {
         transactionTypeBox.getItems().addAll("INCOME", "EXPENSE");
         transactionTypeBox.setValue("EXPENSE");
     }
+    private boolean isValidDate(String date) {
+        String[] parts = date.split("-");
+        if (parts.length != 3) {
+            return false;
+        }
+        if (parts[0].length() != 4 || parts[1].length() != 2 || parts[2].length() != 2) {
+            return false;
+        }
+        try {
+            int year = Integer.parseInt(parts[0]);
+            int month = Integer.parseInt(parts[1]);
+            int day = Integer.parseInt(parts[2]);
+            if (month < 1 || month > 12) return false;
+            if (day < 1 || day > 31) return false;
+            if (year < 1900) return false;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        return true;
+    }
 
     /**
      * Sets the shared FinanceManager instance from the main controller.
@@ -145,9 +165,8 @@ public class AddDataController implements Initializable {
             return;
         }
 
-        String[] dateParts = date.split("-");
-        if (dateParts.length != 3 || dateParts[0].length() != 4) {
-            showError("Date must be in YYYY-MM-DD format.");
+        if (!isValidDate(date)) {
+            showError("Date must be in YYYY-MM-DD format (e.g. 2026-04-08).");
             return;
         }
 
