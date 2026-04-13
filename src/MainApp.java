@@ -1,7 +1,7 @@
 /**
  * MainApp.java
  * JavaFX application entry point for the Personal Finance Tracker.
- * @author Lucas Chow
+ * * @author Lucas Chow
  * @date April 2026
  * @tutorial T10
  */
@@ -16,13 +16,13 @@ import java.util.List;
 public class MainApp extends Application {
 
     private static List<String> appParameters;
-    private static FinanceManager startupData; // Functional addition to hold loaded data
+    private static FinanceManager startupData;
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         appParameters = getParameters().getRaw();
 
-        //  If an arg exists, load the CSV files immediately
+        // Load data if a filename prefix is provided in the command line
         if (!appParameters.isEmpty()) {
             String prefix = appParameters.get(0);
             startupData = FileHandler.loadFromCSV(prefix);
@@ -38,8 +38,15 @@ public class MainApp extends Application {
         primaryStage.show();
     }
 
+    /**
+     * Provides the controller access to the data loaded at startup.
+     */
     public static FinanceManager getStartupData() {
         return startupData;
+    }
+
+    public static List<String> getAppParameters() {
+        return appParameters;
     }
 
     public static void main(String[] args) {
