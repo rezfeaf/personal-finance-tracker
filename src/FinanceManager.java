@@ -37,89 +37,49 @@ public class FinanceManager {
     // ACCESS TO A CLASS PRIVATE FIELDS (getters and setters)
     // -----
 
-    /**
-     * Returns the list of all transactions
-     * @return ArrayList of Transaction objects
-     */
     public ArrayList<Transaction> getTransactions() {
         return transactions;
     }
 
-    /**
-     * Returns the list of all categories
-     * @return ArrayList of Category objects
-     */
     public ArrayList<Category> getCategories() {
         return categories;
     }
 
-    /**
-     * Returns the list of all savings goals
-     * @return ArrayList of SavingsGoal objects
-     */
     public ArrayList<SavingsGoal> getSavingsGoals() {
         return savingsGoals;
     }
 
-    /**
-     * Returns the current savings amount
-     * @return current savings as double
-     */
     public double getCurrentSavings() {
         return currentSavings;
     }
 
-    /**
-     * Sets the current savings amount
-     * @param amount the new savings amount
-     */
     public void setCurrentSavings(double amount) {
         currentSavings = amount;
     }
 
-    /**
-     * Returns the next available transaction ID
-     * @return next transaction ID as int
-     */
     public int getNextTransactionID() {
         return nextTransactionID;
     }
 
     /**
-     * Sets the next transaction ID used when loading from CSV
-     * @param id the ID to set
+     *Added setter to allow FileHandler to sync the ID counter after loading data.
      */
     public void setNextTransactionID(int id) {
-        nextTransactionID = id;
+        this.nextTransactionID = id;
     }
 
     // -----
     // CATEGORY METHODS
     // -----
 
-    /**
-     * Adds a new expense category if it does not already exist
-     * @param name name of the category to add
-     */
     public void addCategory(String name) {
-        if (getCategoryByName(name) != null) {
-            System.out.println("Error: Category '" + name + "' already exists.");
-            return;
-        }
+        if (getCategoryByName(name) != null) return;
         categories.add(new Category(name));
-        System.out.println("Success: Category '" + name + "' added.");
     }
 
-    /**
-     * Finds and returns a category by name case insensitive
-     * @param name the category name to search for
-     * @return the Category object if found, null otherwise
-     */
     public Category getCategoryByName(String name) {
         for (Category category : categories) {
-            if (category.getName().equalsIgnoreCase(name)) {
-                return category;
-            }
+            if (category.getName().equalsIgnoreCase(name)) return category;
         }
         return null;
     }
@@ -128,126 +88,36 @@ public class FinanceManager {
     // TRANSACTION METHODS
     // -----
 
-    /**
-     * Adds a new transaction and updates the category spending total
-     * @param amount dollar amount of the transaction
-     * @param categoryName category this transaction belongs to
-     * @param date date of the transaction as a String eg "2025-03-01"
-     * @param description short description of the transaction
-     * @param type TransactionType.INCOME or TransactionType.EXPENSE
-     */
     public void addTransaction(double amount, String categoryName, String date, String description, TransactionType type) {
         Category category = getCategoryByName(categoryName);
-
-        if (category == null) {
-            System.out.println("Error: Category '" + categoryName + "' not found. Transaction cancelled.");
-            return;
-        }
+        if (category == null) return;
 
         Transaction transaction = new Transaction(nextTransactionID, amount, categoryName, date, description, type);
         transactions.add(transaction);
         category.addSpending(amount);
-        System.out.println("Success: Transaction ID " + nextTransactionID + " added to " + categoryName + ".");
-
         nextTransactionID++;
-
     }
 
-    // -----
-    // BUDGET METHODS
-    // -----
-
-    /**
-     * Sets or updates the monthly budget limit for a category
-     * @param categoryName the category to set a budget for
-     * @param limit the maximum spending amount
-     */
     public void setMonthlyBudget(String categoryName, double limit) {
         Category category = getCategoryByName(categoryName);
-
-        if (category == null) {
-            System.out.println("Error: Category '" + categoryName + "' not found. Budget not set.");
-            return;
-        }
-
-        category.setBudgetLimit(limit);
-        System.out.println("Success: Monthly budget for '" + categoryName + "' set to $" + limit);
+        if (category != null) category.setBudgetLimit(limit);
     }
 
-
-    // -----
-    // SAVINGS METHODS
-    // -----
-
-    /**
-     * Adds a new savings goal
-     * @param name name of the savings goal
-     * @param target target dollar amount to save toward
-     */
     public void addSavingsGoal(String name, double target) {
         savingsGoals.add(new SavingsGoal(name, target));
-        System.out.println("Success: Savings goal '" + name + "' added with target $" + target);
     }
 
-    // -----
-    // PRINT METHODS
-    // -----
-
-    /**
-     * Prints all transactions sorted by amount descending
-     * Uses Transaction.compareTo which sorts by amount descending
-     */
-    public void printAllTransactions() {
-        if (transactions.isEmpty()) {
-            System.out.println("No transactions found.");
-            return;
-        }
-
-        ArrayList<Transaction> sorted = new ArrayList<>(transactions);
-        Collections.sort(sorted);
-        System.out.println("--- All Transactions ---");
-
-        for (Transaction transaction : sorted) {
-            System.out.println(transaction.getSummary());
-        }
-    }
-
-    /**
-     * Clears all transaction data for a fresh month.
-     * Prints a summary of current category totals before resetting.
-     */
     public void cleanSlate() {
-        if (transactions.isEmpty()) {
-            System.out.println("No transactions found.");
-            return;
-        }
-
-        System.out.println("Summary before reset:");
-        for (Category category : categories) {
-            System.out.println(category.getDetails());
-        }
-
         transactions.clear();
         for (Category category : categories) {
             category.resetSpending();
         }
-
         currentSavings = 0;
         nextTransactionID = 1;
-        System.out.println("Monthly data reset successfully.");
     }
 
-    /**
-     * Returns a string representation of the FinanceManager state
-     * @return summary string showing counts of stored data
-     */
     @Override
     public String toString() {
-        return "FinanceManager | Transactions: " + transactions.size()
-                + " | Categories: " + categories.size()
-                + " | Savings Goals: " + savingsGoals.size()
-                + " | Current Savings: $" + currentSavings;
+        return "Transactions: " + transactions.size() + " | Savings: $" + currentSavings;
     }
-
-
 }
