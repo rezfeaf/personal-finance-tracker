@@ -9,41 +9,89 @@
 T10
 
 ## Description
-A command line personal finance tracking application built in Java.
+A personal finance tracking application built in Java with a JavaFX graphical user interface.
 The program allows users to create categories, log transactions, set budgets, track savings goals,
 and view analytical breakdowns of their spending habits.
 It also supports saving and loading data using CSV files so progress can be kept between program runs.
 
+> **Note:** A legacy command-line version is also included (`Main.java`) and can be run separately without JavaFX.
+
+## Requirements
+- Java 11 or later
+- JavaFX SDK (required for the GUI version)
+- IntelliJ IDEA (recommended)
+
 ## How to Compile
-1. Make sure you have Java installed on your computer
+
+### GUI Version (JavaFX)
+1. Make sure you have Java 11+ and the JavaFX SDK installed
 2. Clone the repository from csgit.ucalgary.ca
 3. Open the project in IntelliJ IDEA
-4. Compile all Java files using:
+4. Add the JavaFX SDK as a library in **File → Project Structure → Libraries**
+5. Add the following VM options in your run configuration:
+   ```
+   --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml
+   ```
+6. Compile all Java files in the `src/` directory
+
+### Command-Line Version
+1. Make sure you have Java installed
+2. Navigate to the `src/` directory
+3. Compile with:
+   ```
    javac *.java
+   ```
 
 ## How to Run
-1. Run the program normally with:
-   java Main
-2. Run the program with a startup file using:
-   java Main mydata
+
+### GUI Version (JavaFX)
+Run `MainApp` as the entry point (with JavaFX VM options configured):
+```
+java MainApp
+```
+Or with a startup file to pre-load saved data:
+```
+java MainApp mydata
+```
+
+### Command-Line Version
+```
+java Main
+```
+Or with a startup file:
+```
+java Main mydata
+```
 
 Using a startup file loads saved CSV data with the filename prefix provided.
 
 ## File Structure
-- `Main.java` — entry point, launches the menu
-- `FinanceManager.java` — manages categories, transactions, budgets, and savings goals
-- `Transaction.java` — stores transaction information
-- `Category.java` — stores category spending and budget information
-- `SavingsGoal.java` — stores savings goal information
-- `FinancialItem.java` — abstract parent class for shared financial item behavior
-- `Reportable.java` — interface for summary and report output
-- `TransactionType.java` — enum for transaction types
-- `Analytics.java` — budget and spending analytics functions
-- `Advanced.java` — forecasting and advanced insight functions
-- `FileHandler.java` — saves and loads data using CSV files
-- `AdvancedTesting.java` — JUnit tests for Advanced functions
-- `AnalyticsTest.java` — JUnit tests for Analytics functions
-- `DataTest.java` — JUnit tests for object and data layer functions
+
+```
+personal-finance-tracker-main/
+├── README.md
+├── UMl.png
+├── src/
+│   ├── MainApp.java            — JavaFX entry point, launches the GUI window
+│   ├── MainController.java     — Controller for the main JavaFX scene (main.fxml)
+│   ├── AddDataController.java  — Controller for the add data JavaFX scene (addData.fxml)
+│   ├── main.fxml               — FXML layout for the main application window
+│   ├── addData.fxml            — FXML layout for the add data dialog
+│   ├── style.css               — CSS stylesheet for the JavaFX UI
+│   ├── Main.java               — Legacy command-line entry point
+│   ├── FinanceManager.java     — Manages categories, transactions, budgets, and savings goals
+│   ├── Transaction.java        — Stores transaction information
+│   ├── Category.java           — Stores category spending and budget information
+│   ├── SavingsGoal.java        — Stores savings goal information
+│   ├── FinancialItem.java      — Abstract parent class for shared financial item behaviour
+│   ├── Reportable.java         — Interface for summary and report output
+│   ├── TransactionType.java    — Enum for transaction types (EXPENSE / INCOME)
+│   ├── Analytics.java          — Budget and spending analytics functions
+│   ├── Advanced.java           — Forecasting and advanced insight functions
+│   └── FileHandler.java        — Saves and loads data using CSV files
+└── test/
+    └── DataTest.java           — JUnit tests for object and data layer functions
+```
 
 ## Features
 
@@ -67,15 +115,13 @@ Using a startup file loads saved CSV data with the filename prefix provided.
 - Savings progress — percentage toward each savings goal
 - Category search — all transactions in a specific category
 - High spend days — highest spending date based on total spending
-- Monthly forecast — predicted end of month total
-- Clean slate — summary and reset monthly data
+- Monthly forecast — predicted end-of-month total
+- Clean slate — summary and reset of monthly data
 
 ## Saving and Loading Data
-The program supports saving and loading data through the menu:
-- **Option 17** — Save data to file
-- **Option 18** — Load data from file
+Data can be saved and loaded through the application (GUI menu or command-line options 16/17).
 
-When saving, the program creates three CSV files using the filename prefix entered by the user.
+When saving, the program creates three CSV files using a filename prefix you provide.
 
 Example using the prefix `mydata`:
 - `mydata_categories.csv`
@@ -85,41 +131,42 @@ Example using the prefix `mydata`:
 ## CSV File Format
 The program stores saved data in three CSV files:
 
-- `categories.csv` — stores category data in the format:
+- `categories.csv` — stores category data:
   `name,totalSpent,budgetLimit`
 
-- `transactions.csv` — stores transaction data in the format:
+- `transactions.csv` — stores transaction data:
   `id,amount,category,date,description,type`
 
-- `savings.csv` — stores savings goal data in the format:
+- `savings.csv` — stores savings goal data:
   `name,targetAmount`
 
-Example category entry:
-`Food,250.0,500.0`
+**Example entries:**
+```
+# categories.csv
+Food,250.0,500.0
 
-Example transaction entry:
-`1,45.99,Food,2025-03-01,Groceries,EXPENSE`
+# transactions.csv
+1,45.99,Food,2025-03-01,Groceries,EXPENSE
 
-Example savings entry:
-`Vacation,1500.0`
+# savings.csv
+Vacation,1500.0
+```
 
 ## How to Run Tests
 1. Make sure JUnit 5 is added to your project in IntelliJ
-2. Right click the test file
-3. Click Run
+2. Right-click the test file in the `test/` directory
+3. Click **Run**
 
-Test files include:
-- `AdvancedTesting.java`
-- `AnalyticsTest.java`
-- `DataTest.java`
+Test file:
+- `DataTest.java` — tests for object and data layer functions
 
 ## Date Format
-When entering dates please use the format: YYYY-MM-DD
-Example: 2025-03-01
+When entering dates, use the format: `YYYY-MM-DD`
+Example: `2025-03-01`
 
 ## Known Bugs / Limitations
 - CSV loading assumes fields do not contain commas
 - All three CSV files must be present for save/load to work correctly
-- Date input must follow the format YYYY-MM-DD
+- Date input must follow the format `YYYY-MM-DD`
 - Invalid numeric input may cause errors if not handled properly
 - Some files depend on matching `FinanceManager` methods and constructors across all team members
