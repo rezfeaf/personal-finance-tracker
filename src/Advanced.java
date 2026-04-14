@@ -68,8 +68,16 @@ public class Advanced {
         HashMap<String, Double> dayTotals = new HashMap<>();
 
         for (Transaction transaction : fm.getTransactions()) {
-            String date = transaction.getDate();
-            dayTotals.put(date, dayTotals.getOrDefault(date, 0.0) + transaction.getAmount());
+            // Only count expenses income on a day should not inflate the "high spend" total
+            if (transaction.getType() == TransactionType.EXPENSE) {
+                String date = transaction.getDate();
+                dayTotals.put(date, dayTotals.getOrDefault(date, 0.0) + transaction.getAmount());
+            }
+        }
+
+        if (dayTotals.isEmpty()) {
+            System.out.println("No expenses recorded yet.");
+            return;
         }
 
         String topDay = "";
@@ -84,6 +92,7 @@ public class Advanced {
 
         System.out.println("Highest spending day: " + topDay + " | Total: $" + max);
     }
+
 
     /**
      * Forecasts the end-of-month spending based on average daily spending.
