@@ -107,11 +107,13 @@ public class Advanced {
         }
 
         double total = 0.0;
-        HashSet<Integer> uniqueDays = new HashSet<>();
+        HashSet<String> uniqueDays = new HashSet<>();
 
         for (Transaction transaction : fm.getTransactions()) {
-            total += transaction.getAmount();
-            uniqueDays.add(Integer.parseInt(transaction.getDate().split("-")[2]));
+            if (transaction.getType() == TransactionType.EXPENSE) {
+                total += transaction.getAmount();
+            }
+            uniqueDays.add(transaction.getDate());
         }
 
         double forecast = (total / uniqueDays.size()) * 30;

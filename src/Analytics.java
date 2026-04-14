@@ -102,7 +102,9 @@ public class Analytics {
         HashSet<String> uniqueDays = new HashSet<>();
 
         for (Transaction transaction : transactions) {
-            total += transaction.getAmount();
+            if (transaction.getType() == TransactionType.EXPENSE) {
+                total += transaction.getAmount();
+            }
             uniqueDays.add(transaction.getDate());
         }
 
