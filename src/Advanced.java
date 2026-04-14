@@ -24,12 +24,16 @@ public class Advanced {
         }
 
         for (SavingsGoal goal : fm.getSavingsGoals()) {
-            double percentage = (fm.getCurrentSavings() / goal.getTargetAmount()) * 100;
+            double percentage = Math.min((fm.getCurrentSavings() / goal.getTargetAmount()) * 100, 100.0);
             double remaining = goal.getTargetAmount() - fm.getCurrentSavings();
 
-            System.out.println(goal.getName()
-                    + ": " + percentage + "% | $"
-                    + remaining + " remaining of $" + goal.getTargetAmount());
+            if (remaining <= 0) {
+                System.out.println(goal.getName() + ": 100% | Goal reached! ($" + goal.getTargetAmount() + ")");
+            } else {
+                System.out.println(goal.getName()
+                        + ": " + Math.round(percentage * 10.0) / 10.0 + "% | $"
+                        + String.format("%.2f", remaining) + " remaining of $" + goal.getTargetAmount());
+            }
         }
     }
 
@@ -68,8 +72,16 @@ public class Advanced {
         HashMap<String, Double> dayTotals = new HashMap<>();
 
         for (Transaction transaction : fm.getTransactions()) {
-            String date = transaction.getDate();
-            dayTotals.put(date, dayTotals.getOrDefault(date, 0.0) + transaction.getAmount());
+            // Only count expenses income on a day should not inflate the "high spend" total
+            if (transaction.getType() == TransactionType.EXPENSE) {
+                String date = transaction.getDate();
+                dayTotals.put(date, dayTotals.getOrDefault(date, 0.0) + transaction.getAmount());
+            }
+        }
+
+        if (dayTotals.isEmpty()) {
+            System.out.println("No expenses recorded yet.");
+            return;
         }
 
         String topDay = "";
@@ -85,6 +97,7 @@ public class Advanced {
         System.out.println("Highest spending day: " + topDay + " | Total: $" + max);
     }
 
+
     /**
      * Forecasts the end-of-month spending based on average daily spending.
      *
@@ -98,11 +111,13 @@ public class Advanced {
         }
 
         double total = 0.0;
-        HashSet<Integer> uniqueDays = new HashSet<>();
+        HashSet<String> uniqueDays = new HashSet<>();
 
         for (Transaction transaction : fm.getTransactions()) {
-            total += transaction.getAmount();
-            uniqueDays.add(Integer.parseInt(transaction.getDate().split("-")[2]));
+            if (transaction.getType() == TransactionType.EXPENSE) {
+                total += transaction.getAmount();
+            }
+            uniqueDays.add(transaction.getDate());
         }
 
         double forecast = (total / uniqueDays.size()) * 30;

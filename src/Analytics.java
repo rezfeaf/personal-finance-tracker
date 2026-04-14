@@ -102,7 +102,9 @@ public class Analytics {
         HashSet<String> uniqueDays = new HashSet<>();
 
         for (Transaction transaction : transactions) {
-            total += transaction.getAmount();
+            if (transaction.getType() == TransactionType.EXPENSE) {
+                total += transaction.getAmount();
+            }
             uniqueDays.add(transaction.getDate());
         }
 
@@ -126,14 +128,26 @@ public class Analytics {
             return;
         }
 
-        ArrayList<Transaction> sorted = new ArrayList<>(transactions);
-        Collections.sort(sorted);
+        // Only include EXPENSE transactions — income should never rank as a "top expense"
+        ArrayList<Transaction> expenses = new ArrayList<>();
+        for (Transaction t : transactions) {
+            if (t.getType() == TransactionType.EXPENSE) {
+                expenses.add(t);
+            }
+        }
 
-        int limit = Math.min(sorted.size(), 5);
+        if (expenses.isEmpty()) {
+            System.out.println("No expenses recorded yet.");
+            return;
+        }
+
+        Collections.sort(expenses);
+
+        int limit = Math.min(expenses.size(), 5);
 
         System.out.println("\n-- TOP " + limit + " EXPENSES --");
         for (int i = 0; i < limit; i++) {
-            System.out.println((i + 1) + ". " + sorted.get(i).getSummary());
+            System.out.println((i + 1) + ". " + expenses.get(i).getSummary());
         }
     }
 }

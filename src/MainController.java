@@ -33,6 +33,12 @@ public class MainController implements Initializable {
     /** Search field for the category search feature. */
     @FXML private TextField categorySearchField;
 
+    // Stats bar items
+    @FXML private Label statBalance;
+    @FXML private Label statExpenses;
+    @FXML private Label statTransactions;
+    @FXML private Label statGoals;
+
     // Menu items
     @FXML private MenuItem menuSave;
     @FXML private MenuItem menuLoad;
@@ -81,6 +87,10 @@ public class MainController implements Initializable {
 
         // Check for command-line startup argument (loads CSV automatically)
         checkCommandLineArg();
+
+
+        // Initialise the stats bar with zero values
+        refreshStats();
     }
 
     /**
@@ -144,8 +154,37 @@ public class MainController implements Initializable {
         for (Transaction t : financeManager.getTransactions()) {
             print(t.getSummary());
         }
+        refreshStats();
     }
 
+
+    /**
+     Refreshes the stats bar labels with current FinanceManager totals.
+     Called after any data change so numbers stay live.
+     */
+    public void refreshStats() {
+        double balance = financeManager.getCurrentSavings();
+        double expenses = 0.0;
+        for (Transaction t : financeManager.getTransactions()) {
+            if (t.getType() == TransactionType.EXPENSE) {
+                expenses += t.getAmount();
+            }
+        }
+
+        int txCount = financeManager.getTransactions().size();
+        int goalCount = financeManager.getSavingsGoals().size();
+
+        statBalance.setText("Balance: $" + String.format("%.2f", balance));
+        statExpenses.setText("Expenses: $" + String.format("%.2f", expenses));
+        statTransactions.setText("Transactions: " + txCount);
+        statGoals.setText("Goals: " + goalCount);
+
+        if (balance < 0) {
+            statBalance.setStyle("-fx-text-fill: #ef233c; -fx-font-weight: bold;");
+        } else {
+            statBalance.setStyle("-fx-text-fill: #1D9E75; -fx-font-weight: bold;");
+        }
+    }
 
 
     // Menu Bar Handlers
@@ -227,6 +266,7 @@ public class MainController implements Initializable {
                 financeManager.cleanSlate();
                 printHeader("Clean Slate");
                 print("All monthly data has been reset.");
+                refreshStats();
             }
         });
     }
