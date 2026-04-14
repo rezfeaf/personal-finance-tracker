@@ -56,6 +56,12 @@ public class AddDataController implements Initializable {
         transactionTypeBox.getItems().addAll("INCOME", "EXPENSE");
         transactionTypeBox.setValue("EXPENSE");
     }
+
+    /**
+     * Checks if the data is in valid format
+     * @param date
+     * @return True if it is in valid format or else false
+     */
     private boolean isValidDate(String date) {
         String[] parts = date.split("-");
         if (parts.length != 3) {
