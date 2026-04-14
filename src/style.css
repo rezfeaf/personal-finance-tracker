@@ -88,3 +88,15 @@
 .clear-button:pressed {
     -fx-background-color: #35374d;
 }
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-border-color: #8d99ae;
+    -fx-border-width: 0.5px;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12px;
+    -fx-text-fill: #2b2d42;
+    -fx-font-family: "Monospaced";
+}

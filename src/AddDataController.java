@@ -144,6 +144,7 @@ public class AddDataController implements Initializable {
         showSuccess("Category " + name + " added.");
         categoryNameField.clear();
         mainController.refreshAllTransactions();
+        mainController.refreshStats();
     }
 
     /**
@@ -189,6 +190,7 @@ public class AddDataController implements Initializable {
         transactionDescField.clear();
         transactionTypeBox.setValue("EXPENSE");
         mainController.refreshAllTransactions();
+        mainController.refreshStats();
     }
 
     /**
@@ -215,6 +217,7 @@ public class AddDataController implements Initializable {
         showSuccess("Savings goal '" + name + "' added.");
         goalNameField.clear();
         goalAmountField.clear();
+        mainController.refreshStats();
 
     }
     /**

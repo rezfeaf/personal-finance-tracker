@@ -150,6 +150,14 @@
             <Label text="Output"
                    style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #2b2d42;"/>
 
+            <!-- Stats Bar -->
+            <HBox spacing="8">
+                <Label fx:id="statBalance" text="Balance: $0.00" styleClass="stat-card"/>
+                <Label fx:id="statExpenses" text="Expenses: $0.00" styleClass="stat-card"/>
+                <Label fx:id="statTransactions" text="Transactions: 0" styleClass="stat-card"/>
+                <Label fx:id="statGoals" text="Goals: 0" styleClass="stat-card"/>
+            </HBox>
+
             <TextArea fx:id="outputArea"
                       editable="false"
                       wrapText="true"
