@@ -48,7 +48,7 @@ public class FileHandler {
      */
     public static FinanceManager loadFromCSV(String filename) {
         FinanceManager fm = new FinanceManager();
-        int maxId = 0; // Track the highest ID for the Person 3 bug fix
+        int maxId = 0;
 
         try {
             // Read category data from the categories CSV file
@@ -75,6 +75,17 @@ public class FileHandler {
                 fm.getTransactions().add(t);
             }
             txR.close();
+
+            // Recalculate current savings after loading transactions
+            double balance = 0.0;
+            for (Transaction t : fm.getTransactions()) {
+                if (t.getType() == TransactionType.INCOME) {
+                    balance += t.getAmount();
+                } else {
+                    balance -= t.getAmount();
+                }
+            }
+            fm.setCurrentSavings(balance);
 
             // Set the next ID to continue from the highest loaded ID
             fm.setNextTransactionID(maxId + 1);
