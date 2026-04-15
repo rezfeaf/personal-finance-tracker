@@ -2,7 +2,7 @@
  * FinanceManager.java
  * Manages all financial data for the Personal Finance Tracker
  * Replaces the static Data.java with proper OO design
- * @author Lucas Chow
+ * @author Lucas Chow - Cemal
  * @date March 2026
  * @tutorial T10
  */
