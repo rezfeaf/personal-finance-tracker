@@ -210,4 +210,3 @@ Example: `2025-03-01`
 - All three CSV files must be present for save/load to work correctly
 - Date input must follow the format `YYYY-MM-DD`
 - Invalid numeric input may cause errors if not handled properly
-- Some files depend on matching `FinanceManager` methods and constructors across all team members
