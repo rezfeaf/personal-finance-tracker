@@ -297,7 +297,7 @@ public class MainController implements Initializable {
                 Made by: Lucas, Cemal & Abdul
                 
                 Contact Info:
-                Lucas.Chow@ucalagry.ca
+                Lucas.Chow@ucalgary.ca
                 jamal.akcay@ucalgary.ca
                 abdulrehman.hamid1@ucalgary.ca
                 
