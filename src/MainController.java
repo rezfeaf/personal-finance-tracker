@@ -294,7 +294,14 @@ public class MainController implements Initializable {
                 
                 Built with Java 25 + JavaFX.
                 
-                Made by: Lucas, Cemal & Abdul""");
+                Made by: Lucas, Cemal & Abdul
+                
+                Contact Info:
+                Lucas.Chow@ucalagry.ca
+                jamal.akcay@ucalgary.ca
+                abdulrehman.hamid1@ucalgary.ca
+                
+                """);
         about.showAndWait();
     }
 

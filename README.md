@@ -8,6 +8,11 @@
 ## Tutorial Section
 T10
 
+## GitLab Repository
+Final project repository: https://csgit.ucalgary.ca/abdulrehman.hamid1/personal-finance-tracker.git
+
+TA has been added to the private GitLab repository.
+
 ## Description
 A personal finance tracking application built in Java with a JavaFX graphical user interface.
 The program allows users to create categories, log transactions, set budgets, track savings goals,
@@ -17,9 +22,20 @@ It also supports saving and loading data using CSV files so progress can be kept
 > **Note:** A legacy command-line version is also included (`Main.java`) and can be run separately without JavaFX.
 
 ## Requirements
-- Java 11 or later
-- JavaFX SDK (required for the GUI version)
-- IntelliJ IDEA (recommended)
+- Java 25 recommended
+- IntelliJ IDEA recommended for editing/running the source code
+- JavaFX is included in the packaged JAR file
+
+Note: The project was built and packaged using Java 25, so older Java versions may not run the JAR correctly.
+
+## How to Run the Packaged JAR
+
+The submitted project includes an executable JAR file located at:
+
+```bash
+out/artifacts/personal_finance_tracker_jar/personal-finance-tracker.jar
+```
+
 
 ## How to Compile
 
@@ -67,17 +83,22 @@ Using a startup file loads saved CSV data with the filename prefix provided.
 
 ## File Structure
 
-```
+```text
 personal-finance-tracker-main/
 ├── README.md
-├── UMl.png
+├── GUI_Sketch_Idea.png
+├── UMLFINAL.pdf
+├── out/
+│   └── artifacts/
+│       └── personal_finance_tracker_jar/
+│           └── personal-finance-tracker.jar
 ├── src/
 │   ├── MainApp.java            — JavaFX entry point, launches the GUI window
-│   ├── MainController.java     — Controller for the main JavaFX scene (main.fxml)
-│   ├── AddDataController.java  — Controller for the add data JavaFX scene (addData.fxml)
+│   ├── MainController.java     — Controller for the main JavaFX scene
+│   ├── AddDataController.java  — Controller for the add data JavaFX scene
 │   ├── main.fxml               — FXML layout for the main application window
-│   ├── addData.fxml            — FXML layout for the add data dialog
-│   ├── style.css               — CSS stylesheet for the JavaFX UI
+│   ├── addData.fxml            — FXML layout for the add data window
+│   ├── style.css               — CSS stylesheet for the JavaFX user interface
 │   ├── Main.java               — Legacy command-line entry point
 │   ├── FinanceManager.java     — Manages categories, transactions, budgets, and savings goals
 │   ├── Transaction.java        — Stores transaction information
@@ -85,7 +106,7 @@ personal-finance-tracker-main/
 │   ├── SavingsGoal.java        — Stores savings goal information
 │   ├── FinancialItem.java      — Abstract parent class for shared financial item behaviour
 │   ├── Reportable.java         — Interface for summary and report output
-│   ├── TransactionType.java    — Enum for transaction types (EXPENSE / INCOME)
+│   ├── TransactionType.java    — Enum for transaction types: EXPENSE and INCOME
 │   ├── Analytics.java          — Budget and spending analytics functions
 │   ├── Advanced.java           — Forecasting and advanced insight functions
 │   └── FileHandler.java        — Saves and loads data using CSV files
