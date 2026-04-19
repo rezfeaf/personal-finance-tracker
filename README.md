@@ -36,6 +36,26 @@ The submitted project includes an executable JAR file located at:
 out/artifacts/personal_finance_tracker_jar/personal-finance-tracker.jar
 ```
 
+To run the GUI application from the command line, use:
+
+```bash
+java -jar out/artifacts/personal_finance_tracker_jar/personal-finance-tracker.jar
+```
+
+To start the program with previously saved CSV data, provide the filename prefix as a command-line argument:
+
+```bash
+java -jar out/artifacts/personal_finance_tracker_jar/personal-finance-tracker.jar mydata
+```
+
+For example, using `mydata` will attempt to load these three CSV files:
+
+```bash
+mydata_categories.csv
+mydata_transactions.csv
+mydata_savings.csv
+```
+
 
 ## How to Compile
 
